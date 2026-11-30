@@ -1,0 +1,4005 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 1.0.0
+  description: |-
+    Maternity API for the mobile app, generated from shared/validators by `npm run openapi`.
+    Every JSON response is wrapped in an envelope: `{ statusCode, data, message, success }`.
+    The schemas below describe `data`; clients unwrap the envelope once, in their base query.
+    Errors use the same envelope with `success: false` and a list of field `errors`.
+    Access tokens are short-lived JWTs sent as `Authorization: Bearer`; renew them with /auth/refresh.
+servers:
+  - url: /api
+    description: Base API path
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+        data:
+          type: "null"
+        message:
+          type: string
+        success:
+          type: boolean
+          enum:
+            - false
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            required:
+              - message
+      required:
+        - statusCode
+        - data
+        - message
+        - success
+        - errors
+    MemberProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type:
+            - string
+            - "null"
+        phone:
+          type:
+            - string
+            - "null"
+        photoUrl:
+          type:
+            - string
+            - "null"
+        dueDate:
+          type:
+            - string
+            - "null"
+        consentAcceptedAt:
+          type:
+            - string
+            - "null"
+        emergencyContacts:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                minLength: 1
+                maxLength: 80
+              phone:
+                type: string
+                minLength: 1
+                maxLength: 32
+            required:
+              - name
+              - phone
+        baby:
+          type:
+            - object
+            - "null"
+          properties:
+            name:
+              type: string
+            birthDate:
+              type: string
+            photoUrl:
+              type:
+                - string
+                - "null"
+          required:
+            - name
+            - birthDate
+            - photoUrl
+        weightUnit:
+          type: string
+          enum: &a1
+            - kg
+            - lb
+        notificationPrefs:
+          type: object
+          properties:
+            weekly:
+              type: boolean
+            appointments:
+              type: boolean
+            medicines:
+              type: boolean
+            announcements:
+              type: boolean
+          required:
+            - weekly
+            - appointments
+            - medicines
+            - announcements
+        createdAt:
+          type: string
+      required:
+        - id
+        - email
+        - name
+        - phone
+        - photoUrl
+        - dueDate
+        - consentAcceptedAt
+        - emergencyContacts
+        - baby
+        - weightUnit
+        - notificationPrefs
+        - createdAt
+    MemberAuth:
+      type: object
+      properties:
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+            email:
+              type: string
+            name:
+              type:
+                - string
+                - "null"
+            phone:
+              type:
+                - string
+                - "null"
+            photoUrl:
+              type:
+                - string
+                - "null"
+            dueDate:
+              type:
+                - string
+                - "null"
+            consentAcceptedAt:
+              type:
+                - string
+                - "null"
+            emergencyContacts:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    minLength: 1
+                    maxLength: 80
+                  phone:
+                    type: string
+                    minLength: 1
+                    maxLength: 32
+                required:
+                  - name
+                  - phone
+            baby:
+              type:
+                - object
+                - "null"
+              properties:
+                name:
+                  type: string
+                birthDate:
+                  type: string
+                photoUrl:
+                  type:
+                    - string
+                    - "null"
+              required:
+                - name
+                - birthDate
+                - photoUrl
+            weightUnit:
+              type: string
+              enum: *a1
+            notificationPrefs:
+              type: object
+              properties:
+                weekly:
+                  type: boolean
+                appointments:
+                  type: boolean
+                medicines:
+                  type: boolean
+                announcements:
+                  type: boolean
+              required:
+                - weekly
+                - appointments
+                - medicines
+                - announcements
+            createdAt:
+              type: string
+          required:
+            - id
+            - email
+            - name
+            - phone
+            - photoUrl
+            - dueDate
+            - consentAcceptedAt
+            - emergencyContacts
+            - baby
+            - weightUnit
+            - notificationPrefs
+            - createdAt
+        token:
+          type: string
+        refreshToken:
+          type: string
+      required:
+        - user
+        - token
+        - refreshToken
+    RefreshResult:
+      type: object
+      properties:
+        token:
+          type: string
+        refreshToken:
+          type: string
+      required:
+        - token
+    DeviceRegistration:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: &a6
+            - ios
+            - android
+        token:
+          type: string
+        announcements:
+          type: boolean
+      required:
+        - platform
+        - token
+        - announcements
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: &a2
+            - checkup
+            - scan
+            - test
+            - other
+        date:
+          type: string
+        time:
+          type: string
+        doctor:
+          type: string
+        location:
+          type: string
+        notes:
+          type: string
+        done:
+          type: boolean
+      required:
+        - id
+        - type
+        - date
+        - time
+        - doctor
+        - location
+        - notes
+        - done
+    Medicine:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        dose:
+          type: string
+        times:
+          type: array
+          items:
+            type: string
+        reminders:
+          type: boolean
+      required:
+        - id
+        - name
+        - dose
+        - times
+        - reminders
+    WeightEntry:
+      type: object
+      properties:
+        date:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        kg:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 400
+        id:
+          type: string
+      required:
+        - date
+        - kg
+        - id
+    PressureEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        time:
+          type: string
+        systolic:
+          type: integer
+        diastolic:
+          type: integer
+        pulse:
+          type:
+            - integer
+            - "null"
+      required:
+        - id
+        - date
+        - time
+        - systolic
+        - diastolic
+        - pulse
+    SymptomEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        time:
+          type: string
+        symptoms:
+          type: array
+          items:
+            type: string
+        severity:
+          type: string
+          enum: &a3
+            - mild
+            - moderate
+            - severe
+        note:
+          type: string
+      required:
+        - id
+        - date
+        - time
+        - symptoms
+        - severity
+        - note
+    KickSession:
+      type: object
+      properties:
+        id:
+          type: string
+        startedAt:
+          type: string
+        endedAt:
+          type: string
+        count:
+          type: integer
+      required:
+        - id
+        - startedAt
+        - endedAt
+        - count
+    Feed:
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              enum:
+                - breast
+            date:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}$
+            time:
+              type: string
+              pattern: ^([01]\d|2[0-3]):[0-5]\d$
+            side:
+              type: string
+              enum: &a4
+                - left
+                - right
+                - both
+            minutes:
+              type: integer
+              minimum: 0
+              maximum: 240
+            id:
+              type: string
+          required:
+            - kind
+            - date
+            - time
+            - side
+            - minutes
+            - id
+        - type: object
+          properties:
+            kind:
+              type: string
+              enum:
+                - bottle
+            date:
+              type: string
+              pattern: ^\d{4}-\d{2}-\d{2}$
+            time:
+              type: string
+              pattern: ^([01]\d|2[0-3]):[0-5]\d$
+            ml:
+              type: integer
+              minimum: 1
+              maximum: 1000
+            id:
+              type: string
+          required:
+            - kind
+            - date
+            - time
+            - ml
+            - id
+    DiaperChange:
+      type: object
+      properties:
+        date:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        time:
+          type: string
+          pattern: ^([01]\d|2[0-3]):[0-5]\d$
+        kind:
+          type: string
+          enum: &a5
+            - wet
+            - dirty
+            - both
+        id:
+          type: string
+      required:
+        - date
+        - time
+        - kind
+        - id
+    BabyWeight:
+      type: object
+      properties:
+        date:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        grams:
+          type: integer
+          minimum: 200
+          maximum: 30000
+        id:
+          type: string
+      required:
+        - date
+        - grams
+        - id
+    RecordsSnapshot:
+      type: object
+      properties:
+        appointments:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+                enum: *a2
+              date:
+                type: string
+              time:
+                type: string
+              doctor:
+                type: string
+              location:
+                type: string
+              notes:
+                type: string
+              done:
+                type: boolean
+            required:
+              - id
+              - type
+              - date
+              - time
+              - doctor
+              - location
+              - notes
+              - done
+        medicines:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              dose:
+                type: string
+              times:
+                type: array
+                items:
+                  type: string
+              reminders:
+                type: boolean
+            required:
+              - id
+              - name
+              - dose
+              - times
+              - reminders
+        medicineDoses:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        weights:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                pattern: ^\d{4}-\d{2}-\d{2}$
+              kg:
+                type: number
+                exclusiveMinimum: 0
+                maximum: 400
+              id:
+                type: string
+            required:
+              - date
+              - kg
+              - id
+        pressures:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              date:
+                type: string
+              time:
+                type: string
+              systolic:
+                type: integer
+              diastolic:
+                type: integer
+              pulse:
+                type:
+                  - integer
+                  - "null"
+            required:
+              - id
+              - date
+              - time
+              - systolic
+              - diastolic
+              - pulse
+        symptomEntries:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              date:
+                type: string
+              time:
+                type: string
+              symptoms:
+                type: array
+                items:
+                  type: string
+              severity:
+                type: string
+                enum: *a3
+              note:
+                type: string
+            required:
+              - id
+              - date
+              - time
+              - symptoms
+              - severity
+              - note
+        notes:
+          type: object
+          additionalProperties:
+            type: string
+        kickSessions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              startedAt:
+                type: string
+              endedAt:
+                type: string
+              count:
+                type: integer
+            required:
+              - id
+              - startedAt
+              - endedAt
+              - count
+        feeds:
+          type: array
+          items:
+            oneOf:
+              - type: object
+                properties:
+                  kind:
+                    type: string
+                    enum:
+                      - breast
+                  date:
+                    type: string
+                    pattern: ^\d{4}-\d{2}-\d{2}$
+                  time:
+                    type: string
+                    pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                  side:
+                    type: string
+                    enum: *a4
+                  minutes:
+                    type: integer
+                    minimum: 0
+                    maximum: 240
+                  id:
+                    type: string
+                required:
+                  - kind
+                  - date
+                  - time
+                  - side
+                  - minutes
+                  - id
+              - type: object
+                properties:
+                  kind:
+                    type: string
+                    enum:
+                      - bottle
+                  date:
+                    type: string
+                    pattern: ^\d{4}-\d{2}-\d{2}$
+                  time:
+                    type: string
+                    pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                  ml:
+                    type: integer
+                    minimum: 1
+                    maximum: 1000
+                  id:
+                    type: string
+                required:
+                  - kind
+                  - date
+                  - time
+                  - ml
+                  - id
+        diapers:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                pattern: ^\d{4}-\d{2}-\d{2}$
+              time:
+                type: string
+                pattern: ^([01]\d|2[0-3]):[0-5]\d$
+              kind:
+                type: string
+                enum: *a5
+              id:
+                type: string
+            required:
+              - date
+              - time
+              - kind
+              - id
+        babyWeights:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                pattern: ^\d{4}-\d{2}-\d{2}$
+              grams:
+                type: integer
+                minimum: 200
+                maximum: 30000
+              id:
+                type: string
+            required:
+              - date
+              - grams
+              - id
+        checklistTicks:
+          type: array
+          items:
+            type: string
+        bookmarks:
+          type: array
+          items:
+            type: string
+      required:
+        - appointments
+        - medicines
+        - medicineDoses
+        - weights
+        - pressures
+        - symptomEntries
+        - notes
+        - kickSessions
+        - feeds
+        - diapers
+        - babyWeights
+        - checklistTicks
+        - bookmarks
+    WeekContent:
+      type: object
+      properties:
+        week:
+          type: integer
+        size:
+          type:
+            - string
+            - "null"
+        imageUrl:
+          type:
+            - string
+            - "null"
+        lengthCm:
+          type:
+            - number
+            - "null"
+        weightG:
+          type:
+            - number
+            - "null"
+        baby:
+          type: string
+        mother:
+          type: string
+        tip:
+          type: string
+        symptoms:
+          type: array
+          items:
+            type: string
+      required:
+        - week
+        - size
+        - imageUrl
+        - lengthCm
+        - weightG
+        - baby
+        - mother
+        - tip
+        - symptoms
+    Tip:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+      required:
+        - id
+        - text
+    ArticleCategory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        afterBirth:
+          type: boolean
+      required:
+        - id
+        - title
+        - afterBirth
+    Article:
+      type: object
+      properties:
+        id:
+          type: string
+        categoryId:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        imageUrl:
+          type:
+            - string
+            - "null"
+        readMinutes:
+          type: integer
+        weeks:
+          type:
+            - array
+            - "null"
+          prefixItems:
+            - type: integer
+            - type: integer
+        reviewer:
+          type: object
+          properties:
+            name:
+              type: string
+            qualification:
+              type: string
+          required:
+            - name
+            - qualification
+        reviewedOn:
+          type:
+            - string
+            - "null"
+        sections:
+          type: array
+          items:
+            type: object
+            properties:
+              heading:
+                type: string
+              paragraphs:
+                type: array
+                items:
+                  type: string
+            required:
+              - paragraphs
+        publishedAt:
+          type:
+            - string
+            - "null"
+      required:
+        - id
+        - categoryId
+        - title
+        - summary
+        - imageUrl
+        - readMinutes
+        - weeks
+        - reviewer
+        - reviewedOn
+        - sections
+        - publishedAt
+    Faq:
+      type: object
+      properties:
+        id:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+      required:
+        - id
+        - question
+        - answer
+    WarningSign:
+      type: object
+      properties:
+        id:
+          type: string
+        stage:
+          type: string
+          enum:
+            - pregnancy
+            - mother
+            - baby
+        title:
+          type: string
+        detail:
+          type: string
+        icon:
+          type: string
+          enum:
+            - bleeding
+            - vision
+            - movement
+            - fever
+            - pain
+            - breathing
+            - timer
+            - feeding
+            - sleep
+            - mood
+            - alert
+      required:
+        - id
+        - stage
+        - title
+        - detail
+        - icon
+    Checklist:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+          enum:
+            - bag
+            - essentials
+            - clipboard
+        groups:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              items:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    label:
+                      type: string
+                  required:
+                    - id
+                    - label
+            required:
+              - title
+              - items
+      required:
+        - id
+        - title
+        - description
+        - icon
+        - groups
+    Symptom:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+      required:
+        - id
+        - label
+    Doctor:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        specialty:
+          type: string
+        qualification:
+          type: string
+        clinic:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        phone:
+          type: string
+        timings:
+          type: string
+        photoUrl:
+          type:
+            - string
+            - "null"
+        latitude:
+          type:
+            - number
+            - "null"
+        longitude:
+          type:
+            - number
+            - "null"
+      required:
+        - id
+        - name
+        - specialty
+        - qualification
+        - clinic
+        - address
+        - city
+        - phone
+        - timings
+        - photoUrl
+        - latitude
+        - longitude
+    LegalDoc:
+      type: object
+      properties:
+        id:
+          type: string
+          enum: &a7
+            - terms
+            - privacy
+            - disclaimer
+        title:
+          type: string
+        updatedOn:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - title
+        - updatedOn
+        - paragraphs
+    SupportContact:
+      type: object
+      properties:
+        email:
+          type: string
+        phone:
+          type:
+            - string
+            - "null"
+      required:
+        - email
+        - phone
+  parameters: {}
+paths:
+  /auth/signup:
+    post:
+      tags:
+        - Auth
+      operationId: signUp
+      summary: Create a member account
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  maxLength: 254
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                  maxLength: 128
+              required:
+                - email
+                - password
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberAuth"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      operationId: logIn
+      summary: Sign in with email and password
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  maxLength: 254
+                  format: email
+                password:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+              required:
+                - email
+                - password
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberAuth"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/refresh:
+    post:
+      tags:
+        - Auth
+      operationId: refreshSession
+      summary: Swap a refresh token for a new access token (the refresh token rotates)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefreshResult"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/logout:
+    post:
+      tags:
+        - Auth
+      operationId: logOut
+      summary: Revoke the refresh token and forget this device's push token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+                deviceToken:
+                  type: string
+                  minLength: 1
+                  maxLength: 4096
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/forgot-password:
+    post:
+      tags:
+        - Auth
+      operationId: requestPasswordReset
+      summary: Email a password-reset link (always succeeds)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  maxLength: 254
+                  format: email
+              required:
+                - email
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/reset-password:
+    post:
+      tags:
+        - Auth
+      operationId: resetPassword
+      summary: Set a new password with the emailed token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  minLength: 20
+                  maxLength: 200
+                password:
+                  type: string
+                  minLength: 8
+                  maxLength: 128
+              required:
+                - token
+                - password
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me:
+    get:
+      tags:
+        - Profile
+      operationId: getProfile
+      summary: The member's profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    patch:
+      tags:
+        - Profile
+      operationId: updateProfile
+      summary: Update profile fields, settings and consent
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type:
+                    - string
+                    - "null"
+                  minLength: 1
+                  maxLength: 80
+                phone:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 32
+                dueDate:
+                  type:
+                    - string
+                    - "null"
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                consentAcceptedAt:
+                  type: string
+                  format: date-time
+                emergencyContacts:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        minLength: 1
+                        maxLength: 80
+                      phone:
+                        type: string
+                        minLength: 1
+                        maxLength: 32
+                    required:
+                      - name
+                      - phone
+                  maxItems: 2
+                weightUnit:
+                  type: string
+                  enum: *a1
+                notificationPrefs:
+                  type: object
+                  properties:
+                    weekly:
+                      type: boolean
+                    appointments:
+                      type: boolean
+                    medicines:
+                      type: boolean
+                    announcements:
+                      type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Profile
+      operationId: deleteAccount
+      summary: Permanently delete the account and all its data
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/photo:
+    post:
+      tags:
+        - Profile
+      operationId: uploadProfilePhoto
+      summary: Replace the member's photo
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+              required:
+                - photo
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Profile
+      operationId: removeProfilePhoto
+      summary: Remove the member's photo
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/baby:
+    put:
+      tags:
+        - Profile
+      operationId: saveBaby
+      summary: '"My baby is born": save the baby and switch to postpartum mode'
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 60
+                birthDate:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+              required:
+                - name
+                - birthDate
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Profile
+      operationId: removeBaby
+      summary: Remove the baby and return to pregnancy mode
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/baby/photo:
+    post:
+      tags:
+        - Profile
+      operationId: uploadBabyPhoto
+      summary: Replace the baby's photo
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+              required:
+                - photo
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Profile
+      operationId: removeBabyPhoto
+      summary: Remove the baby's photo
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/devices:
+    put:
+      tags:
+        - Devices
+      operationId: registerDevice
+      summary: Register this device's FCM token for announcements
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  enum: *a6
+                token:
+                  type: string
+                  minLength: 10
+                  maxLength: 4096
+                announcements:
+                  type: boolean
+                  default: true
+              required:
+                - platform
+                - token
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceRegistration"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/devices/{token}:
+    delete:
+      tags:
+        - Devices
+      operationId: unregisterDevice
+      summary: Stop sending announcements to a device
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: token
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/records:
+    get:
+      tags:
+        - Records
+      operationId: getRecords
+      summary: Every private record of the member, for a fresh sync
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsSnapshot"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/appointments/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveAppointment
+      summary: Create or replace a Appointment by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: *a2
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                time:
+                  type: string
+                  pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                doctor:
+                  type: string
+                  maxLength: 120
+                  default: ""
+                location:
+                  type: string
+                  maxLength: 200
+                  default: ""
+                notes:
+                  type: string
+                  maxLength: 2000
+                  default: ""
+                done:
+                  type: boolean
+                  default: false
+              required:
+                - type
+                - date
+                - time
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteAppointment
+      summary: Delete a Appointment (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/medicines/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveMedicine
+      summary: Create or replace a Medicine by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 120
+                dose:
+                  type: string
+                  maxLength: 120
+                  default: ""
+                times:
+                  type: array
+                  items:
+                    type: string
+                    pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                  maxItems: 12
+                reminders:
+                  type: boolean
+                  default: true
+              required:
+                - name
+                - times
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Medicine"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteMedicine
+      summary: Delete a Medicine (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/weights/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveWeight
+      summary: Create or replace a Weight by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                kg:
+                  type: number
+                  exclusiveMinimum: 0
+                  maximum: 400
+              required:
+                - date
+                - kg
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeightEntry"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteWeight
+      summary: Delete a Weight (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/blood-pressures/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveBloodPressure
+      summary: Create or replace a BloodPressure by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                time:
+                  type: string
+                  pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                systolic:
+                  type: integer
+                  minimum: 40
+                  maximum: 300
+                diastolic:
+                  type: integer
+                  minimum: 20
+                  maximum: 200
+                pulse:
+                  type:
+                    - integer
+                    - "null"
+                  minimum: 20
+                  maximum: 250
+                  default: null
+              required:
+                - date
+                - time
+                - systolic
+                - diastolic
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PressureEntry"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteBloodPressure
+      summary: Delete a BloodPressure (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/symptom-entries/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveSymptomEntry
+      summary: Create or replace a SymptomEntry by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                time:
+                  type: string
+                  pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                symptoms:
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                  minItems: 1
+                  maxItems: 30
+                severity:
+                  type: string
+                  enum: *a3
+                note:
+                  type: string
+                  maxLength: 2000
+                  default: ""
+              required:
+                - date
+                - time
+                - symptoms
+                - severity
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SymptomEntry"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteSymptomEntry
+      summary: Delete a SymptomEntry (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/kick-sessions/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveKickSession
+      summary: Create or replace a KickSession by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startedAt:
+                  type: string
+                  format: date-time
+                endedAt:
+                  type: string
+                  format: date-time
+                count:
+                  type: integer
+                  minimum: 1
+                  maximum: 1000
+              required:
+                - startedAt
+                - endedAt
+                - count
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KickSession"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteKickSession
+      summary: Delete a KickSession (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/feeds/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveFeed
+      summary: Create or replace a Feed by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      enum:
+                        - breast
+                    date:
+                      type: string
+                      pattern: ^\d{4}-\d{2}-\d{2}$
+                    time:
+                      type: string
+                      pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                    side:
+                      type: string
+                      enum: *a4
+                    minutes:
+                      type: integer
+                      minimum: 0
+                      maximum: 240
+                  required:
+                    - kind
+                    - date
+                    - time
+                    - side
+                    - minutes
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      enum:
+                        - bottle
+                    date:
+                      type: string
+                      pattern: ^\d{4}-\d{2}-\d{2}$
+                    time:
+                      type: string
+                      pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                    ml:
+                      type: integer
+                      minimum: 1
+                      maximum: 1000
+                  required:
+                    - kind
+                    - date
+                    - time
+                    - ml
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Feed"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteFeed
+      summary: Delete a Feed (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/diapers/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveDiaperChange
+      summary: Create or replace a DiaperChange by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                time:
+                  type: string
+                  pattern: ^([01]\d|2[0-3]):[0-5]\d$
+                kind:
+                  type: string
+                  enum: *a5
+              required:
+                - date
+                - time
+                - kind
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DiaperChange"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteDiaperChange
+      summary: Delete a DiaperChange (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/baby-weights/{id}:
+    put:
+      tags:
+        - Records
+      operationId: saveBabyWeight
+      summary: Create or replace a BabyWeight by the app's own id (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  pattern: ^\d{4}-\d{2}-\d{2}$
+                grams:
+                  type: integer
+                  minimum: 200
+                  maximum: 30000
+              required:
+                - date
+                - grams
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BabyWeight"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteBabyWeight
+      summary: Delete a BabyWeight (idempotent)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: ^[A-Za-z0-9_-]+$
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/medicine-doses/{date}:
+    put:
+      tags:
+        - Records
+      operationId: saveDoseDay
+      summary: Replace the doses ticked as taken on a day (empty clears the day)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            pattern: ^\d{4}-\d{2}-\d{2}$
+          required: true
+          name: date
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                taken:
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                  maxItems: 200
+              required:
+                - taken
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/notes/{date}:
+    put:
+      tags:
+        - Records
+      operationId: saveNote
+      summary: Save the daily note (blank text deletes it)
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            pattern: ^\d{4}-\d{2}-\d{2}$
+          required: true
+          name: date
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  maxLength: 5000
+              required:
+                - text
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: deleteNote
+      summary: Delete the daily note
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            pattern: ^\d{4}-\d{2}-\d{2}$
+          required: true
+          name: date
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/checklist-ticks/{itemId}:
+    put:
+      tags:
+        - Records
+      operationId: tickChecklistItem
+      summary: Tick a checklist item
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+          required: true
+          name: itemId
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: untickChecklistItem
+      summary: Untick a checklist item
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+          required: true
+          name: itemId
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/bookmarks/{articleId}:
+    put:
+      tags:
+        - Records
+      operationId: addBookmark
+      summary: Bookmark an article
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 120
+          required: true
+          name: articleId
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+        - Records
+      operationId: removeBookmark
+      summary: Remove a bookmark
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            type: string
+            minLength: 1
+            maxLength: 120
+          required: true
+          name: articleId
+          in: path
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Missing or expired access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: The account is blocked or not allowed here
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/weeks:
+    get:
+      tags:
+        - Weeks
+      operationId: getWeeks
+      summary: Published content for every pregnancy week
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeekContent"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/weeks/{week}:
+    get:
+      tags:
+        - Weeks
+      operationId: getWeek
+      summary: One week's published content
+      parameters:
+        - schema:
+            type: integer
+            minimum: 1
+            maximum: 42
+          required: true
+          name: week
+          in: path
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeekContent"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/tips:
+    get:
+      tags:
+        - Tips
+      operationId: getTips
+      summary: Daily tips in rotation order
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tip"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/article-categories:
+    get:
+      tags:
+        - Articles
+      operationId: getArticleCategories
+      summary: Library categories in display order
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ArticleCategory"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/articles:
+    get:
+      tags:
+        - Articles
+      operationId: getArticles
+      summary: Every published article with its sections
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/articles/{id}:
+    get:
+      tags:
+        - Articles
+      operationId: getArticle
+      summary: One published article
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/faqs:
+    get:
+      tags:
+        - Faqs
+      operationId: getFaqs
+      summary: FAQs in display order
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Faq"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/warning-signs:
+    get:
+      tags:
+        - WarningSigns
+      operationId: getWarningSigns
+      summary: Warning signs for pregnancy and after birth
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WarningSign"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/checklists:
+    get:
+      tags:
+        - Checklists
+      operationId: getChecklists
+      summary: Published checklist templates
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Checklist"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/symptoms:
+    get:
+      tags:
+        - Symptoms
+      operationId: getSymptoms
+      summary: The symptom list for the symptom log
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Symptom"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/doctors:
+    get:
+      tags:
+        - Doctors
+      operationId: getDoctors
+      summary: Active doctors and clinics; search by name, specialty, clinic or city
+      parameters:
+        - schema:
+            type: string
+            maxLength: 80
+          required: false
+          name: q
+          in: query
+        - schema:
+            type: string
+            maxLength: 80
+          required: false
+          name: city
+          in: query
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Doctor"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/legal/{id}:
+    get:
+      tags:
+        - Legal
+      operationId: getLegalDoc
+      summary: One of terms, privacy, disclaimer
+      parameters:
+        - schema:
+            type: string
+            enum: *a7
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LegalDoc"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /content/support:
+    get:
+      tags:
+        - Legal
+      operationId: getSupportContact
+      summary: The support contact shown in Settings
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportContact"
+        "400":
+          description: Validation failed; `errors` lists each field
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: A business rule was not met
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+webhooks: {}

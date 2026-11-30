@@ -1,0 +1,788 @@
+[
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "first-appointment",
+    "categoryId": "pregnancy",
+    "title": "Your first pregnancy appointment",
+    "summary": "What usually happens at your first check-up, and questions you may want to ask.",
+    "readMinutes": 4,
+    "weeks": [
+      4,
+      12
+    ],
+    "sections": [
+      {
+        "heading": "When to book",
+        "paragraphs": [
+          "Contact your doctor or midwife as soon as you know you're pregnant. The first full appointment usually happens between weeks 8 and 12."
+        ]
+      },
+      {
+        "heading": "What usually happens",
+        "paragraphs": [
+          "You'll talk about your health, any past pregnancies and your family's health. Your blood pressure, weight and urine are usually checked, and you may be offered blood tests.",
+          "You may also be offered your first scan, which helps confirm your due date."
+        ]
+      },
+      {
+        "heading": "Questions to ask",
+        "paragraphs": [
+          "Write your questions down before you go. Common ones are which tests you'll be offered, which vitamins to take, and who to call if you're worried."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "mid-pregnancy-scan",
+    "categoryId": "pregnancy",
+    "title": "Your mid-pregnancy scan",
+    "summary": "A closer look at how your baby is growing, usually between weeks 18 and 21.",
+    "readMinutes": 3,
+    "weeks": [
+      16,
+      22
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Many people are offered a detailed scan between weeks 18 and 21. It checks how your baby is growing and looks closely at your baby's body and the placenta.",
+          "The scan usually takes 20 to 40 minutes, and you can often bring someone with you."
+        ]
+      },
+      {
+        "heading": "If you are asked to come back",
+        "paragraphs": [
+          "Sometimes the sonographer can't get a clear view because of your baby's position. Being asked to come back is common and doesn't always mean something is wrong."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "three-trimesters",
+    "categoryId": "pregnancy",
+    "title": "The three trimesters, explained",
+    "summary": "How pregnancy is split into three stages, and what each one brings.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "heading": "First trimester: weeks 1 to 13",
+        "paragraphs": [
+          "Your baby's organs begin to form. Tiredness, nausea and sore breasts are common, even before you have a bump."
+        ]
+      },
+      {
+        "heading": "Second trimester: weeks 14 to 27",
+        "paragraphs": [
+          "Many people feel more energetic. Your bump starts to show, and you may feel your baby move for the first time."
+        ]
+      },
+      {
+        "heading": "Third trimester: week 28 to birth",
+        "paragraphs": [
+          "Your baby gains weight quickly. You may feel more tired again, with backache, heartburn and trouble sleeping."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "eating-well",
+    "categoryId": "nutrition",
+    "title": "Eating well in pregnancy",
+    "summary": "A simple guide to a balanced plate, and the supplements to ask about.",
+    "readMinutes": 4,
+    "weeks": [
+      1,
+      14
+    ],
+    "sections": [
+      {
+        "heading": "A balanced plate",
+        "paragraphs": [
+          "Aim for plenty of fruit and vegetables, starchy foods such as wholegrain bread or rice, protein such as beans, eggs, fish or meat, and some dairy."
+        ]
+      },
+      {
+        "heading": "Supplements",
+        "paragraphs": [
+          "Many guidelines advise a folic acid supplement for the first 12 weeks, and some advise vitamin D. Ask your doctor or midwife which supplements are right for you."
+        ]
+      },
+      {
+        "heading": "No need to eat for two",
+        "paragraphs": [
+          "You don't need extra food for most of your pregnancy. A small amount of extra energy is usually only needed in the last few months."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "foods-to-avoid",
+    "categoryId": "nutrition",
+    "title": "Foods to avoid or limit",
+    "summary": "Some foods carry a small risk of infection or contain too much of something.",
+    "readMinutes": 4,
+    "weeks": [
+      1,
+      16
+    ],
+    "sections": [
+      {
+        "heading": "Usually avoided",
+        "paragraphs": [
+          "Unpasteurised milk and some soft cheeses, raw or undercooked meat, liver and liver products, and fish such as shark, swordfish and marlin.",
+          "No amount of alcohol is known to be safe in pregnancy, so it's safest not to drink."
+        ]
+      },
+      {
+        "heading": "Limit caffeine",
+        "paragraphs": [
+          "Many guidelines suggest keeping caffeine under 200 mg a day. Coffee, tea, cola, energy drinks and chocolate all contain it."
+        ]
+      },
+      {
+        "paragraphs": [
+          "Advice differs between countries, so check with your doctor or midwife what applies to you."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "staying-hydrated",
+    "categoryId": "nutrition",
+    "title": "Staying hydrated",
+    "summary": "Why water matters more now, and simple ways to drink enough.",
+    "readMinutes": 2,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Your body needs more fluid in pregnancy. Drink regularly through the day: water, milk and diluted fruit juice all count.",
+          "Dark urine, headaches and feeling dizzy can be signs that you need to drink more."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "If you're being sick and can't keep fluids down, contact your doctor or midwife."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "staying-active",
+    "categoryId": "exercise-sleep",
+    "title": "Staying active safely",
+    "summary": "Gentle, regular activity is good for you and your baby in most pregnancies.",
+    "readMinutes": 4,
+    "weeks": [
+      12,
+      34
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "If your pregnancy is healthy, regular moderate activity is usually encouraged. Walking, swimming and pregnancy yoga are good choices.",
+          "Check with your doctor or midwife before starting something new."
+        ]
+      },
+      {
+        "heading": "What to avoid",
+        "paragraphs": [
+          "Avoid contact sports, activities with a risk of falling, and lying flat on your back for long periods later in pregnancy."
+        ]
+      },
+      {
+        "heading": "When to stop",
+        "paragraphs": [
+          "Stop and contact your care team if you have pain, bleeding, dizziness, chest pain or fluid leaking from your vagina."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "sleeping-well",
+    "categoryId": "exercise-sleep",
+    "title": "Sleeping well as your bump grows",
+    "summary": "Positions, pillows and small changes that help you rest.",
+    "readMinutes": 3,
+    "weeks": [
+      20,
+      40
+    ],
+    "sections": [
+      {
+        "heading": "Go to sleep on your side",
+        "paragraphs": [
+          "From around 28 weeks, going to sleep on your side is advised. Don't worry if you wake on your back: just turn onto your side again."
+        ]
+      },
+      {
+        "heading": "Getting comfortable",
+        "paragraphs": [
+          "A pillow between your knees and another under your bump can help. Short naps during the day can make up for broken nights."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "morning-sickness",
+    "categoryId": "symptoms",
+    "title": "Coping with morning sickness",
+    "summary": "Nausea is common early on. Small changes can help you feel better.",
+    "readMinutes": 3,
+    "weeks": [
+      5,
+      16
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Nausea and vomiting are common in the first trimester and can happen at any time of day. For most people it eases by weeks 16 to 20."
+        ]
+      },
+      {
+        "heading": "Things that may help",
+        "paragraphs": [
+          "Eat small meals often, keep plain snacks nearby, sip drinks slowly, and rest when you can. Ginger helps some people."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor or midwife if you can't keep food or fluids down for 24 hours, are passing very little urine, or feel faint."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "back-pain",
+    "categoryId": "symptoms",
+    "title": "Back pain and pelvic aches",
+    "summary": "Why your back works harder now, and how to ease the strain.",
+    "readMinutes": 3,
+    "weeks": [
+      18,
+      40
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "As your bump grows, your posture changes and your joints loosen, so back and pelvic aches are common."
+        ]
+      },
+      {
+        "heading": "Easing the strain",
+        "paragraphs": [
+          "Bend your knees when you lift, wear flat supportive shoes, take warm baths and keep gently active. A pregnancy physiotherapist can help if it persists."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your care team if the pain is severe, or comes with bleeding, fever, pain when you pee, or regular tightenings."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "swelling",
+    "categoryId": "symptoms",
+    "title": "Swelling in late pregnancy",
+    "summary": "Some swelling is normal. Here's when it needs checking.",
+    "readMinutes": 2,
+    "weeks": [
+      28,
+      42
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Mild swelling of your feet and ankles is common later in pregnancy, especially at the end of the day. Putting your feet up and moving around can help."
+        ]
+      },
+      {
+        "heading": "When to call straight away",
+        "paragraphs": [
+          "Sudden swelling of your face, hands or feet can be a sign of pre-eclampsia. Call your doctor or midwife straight away, especially if you also have a headache or changes in your vision."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "signs-of-labour",
+    "categoryId": "labour",
+    "title": "Signs that labour is starting",
+    "summary": "How to tell when things are beginning, and when to call.",
+    "readMinutes": 4,
+    "weeks": [
+      34,
+      42
+    ],
+    "sections": [
+      {
+        "heading": "Common signs",
+        "paragraphs": [
+          "Regular contractions that get stronger and closer together, your waters breaking, a \"show\" of mucus, and lower backache."
+        ]
+      },
+      {
+        "heading": "When to call",
+        "paragraphs": [
+          "Follow the plan your care team gave you. Call them straight away if your waters break, you have bleeding, your baby is moving less, or you have contractions before 37 weeks."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "hospital-bag",
+    "categoryId": "labour",
+    "title": "Packing your hospital bag",
+    "summary": "Have your bag ready by week 36, so you're not packing in a rush.",
+    "readMinutes": 2,
+    "weeks": [
+      30,
+      38
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Pack comfortable clothes, toiletries, maternity pads, snacks, phone charger, your notes and ID, and clothes and nappies for your baby.",
+          "Use the hospital bag checklist in Tools to tick things off as you pack."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "birth-plan",
+    "categoryId": "labour",
+    "title": "Making a birth plan",
+    "summary": "Write down your wishes, and keep them flexible.",
+    "readMinutes": 3,
+    "weeks": [
+      28,
+      36
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "A birth plan tells your care team what you'd like: where you'd like to give birth, who'll be with you, pain relief and feeding.",
+          "Talk it through with your midwife or doctor. Things can change on the day, so think of it as a guide."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "first-weeks-after-birth",
+    "categoryId": "postpartum",
+    "title": "The first six weeks after birth",
+    "summary": "What recovery usually looks like, and the signs to watch for.",
+    "readMinutes": 4,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Bleeding after birth usually lasts a few weeks and slowly gets lighter. Rest when you can and accept help from others."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor straight away if you have heavy bleeding or large clots, a fever, severe tummy pain, a painful swollen leg, chest pain or trouble breathing."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "mood-after-birth",
+    "categoryId": "postpartum",
+    "title": "Looking after your mood",
+    "summary": "Baby blues are common. Longer-lasting low mood deserves support.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Feeling tearful or anxious in the first two weeks after birth is common and often passes on its own.",
+          "If low mood lasts longer, or you feel unable to cope, talk to your doctor. Postnatal depression is common and treatable."
+        ]
+      },
+      {
+        "heading": "Get help now",
+        "paragraphs": [
+          "If you have thoughts of harming yourself or your baby, contact your doctor or local emergency services straight away."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "breastfeeding-start",
+    "categoryId": "breastfeeding",
+    "title": "Getting started with breastfeeding",
+    "summary": "Skin-to-skin contact, a good latch and feeding cues.",
+    "readMinutes": 4,
+    "weeks": [
+      34,
+      42
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Holding your baby skin to skin after birth helps feeding get started. Newborns usually feed 8 to 12 times in 24 hours.",
+          "Watch for early feeding cues, such as rooting and sucking on hands, before your baby starts to cry."
+        ]
+      },
+      {
+        "heading": "Ask for help early",
+        "paragraphs": [
+          "A midwife or breastfeeding specialist can check the latch and positioning. Early help can prevent sore nipples."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "breastfeeding-challenges",
+    "categoryId": "breastfeeding",
+    "title": "Common breastfeeding challenges",
+    "summary": "Sore nipples, full breasts and when to call your doctor.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Sore nipples often come from the latch. Full, hard breasts in the first days can ease with frequent feeding."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "A red, painful area on your breast with a fever or flu-like feeling may be mastitis. Contact your doctor."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "newborn-first-days",
+    "categoryId": "newborn",
+    "title": "Your newborn's first days",
+    "summary": "Feeding, nappies, the cord and the signs to watch for.",
+    "readMinutes": 4,
+    "weeks": [
+      36,
+      42
+    ],
+    "sections": [
+      {
+        "paragraphs": [
+          "Feed your baby whenever they show they are hungry. Wet and dirty nappies are a good sign that feeding is going well.",
+          "Keep the umbilical cord stump clean and dry until it falls off, usually within two weeks."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor straight away if your baby has a fever, is feeding poorly, is very sleepy and hard to wake, or their skin or eyes look yellow."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "safe-sleep",
+    "categoryId": "newborn",
+    "title": "Safe sleep for your baby",
+    "summary": "Simple steps that lower the risk of sudden infant death.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Always put your baby to sleep on their back, in their own cot or Moses basket, on a firm flat mattress.",
+          "Keep the cot clear of pillows, bumpers and soft toys, and keep your baby in your room for the first six months.",
+          "Keep your baby smoke-free, before and after birth."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "healing-after-vaginal-birth",
+    "categoryId": "postpartum",
+    "title": "Healing after a vaginal birth",
+    "summary": "Bleeding, stitches and soreness in the first weeks.",
+    "readMinutes": 4,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Soreness and bleeding are normal at first. Bleeding usually starts heavy and red, then slowly becomes lighter and paler over a few weeks.",
+          "If you have stitches, keep the area clean and dry, and change pads often. Most stitches dissolve on their own."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor if bleeding gets heavier, you pass large clots, or your stitches become more painful, smell bad or leak pus."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "recovering-from-caesarean",
+    "categoryId": "postpartum",
+    "title": "Recovering from a caesarean",
+    "summary": "Caring for your wound and easing back into everyday life.",
+    "readMinutes": 4,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "A caesarean is major surgery, so recovery takes time. Rest, take the pain relief you were offered, and avoid lifting anything heavier than your baby.",
+          "Keep the wound clean and dry. Ask your doctor when it is safe to drive and to return to exercise."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor if the wound becomes red, swollen or more painful, leaks fluid, or you develop a fever."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "postnatal-check",
+    "categoryId": "postpartum",
+    "title": "Your postnatal check",
+    "summary": "A check-up for you, usually six to eight weeks after birth.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Your doctor will ask how you are feeling, physically and emotionally, and may check your blood pressure and how you are healing.",
+          "It is a good time to talk about contraception, feeding, sleep and anything that worries you. Write your questions down beforehand."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "pelvic-floor-after-birth",
+    "categoryId": "postpartum",
+    "title": "Pelvic floor exercises after birth",
+    "summary": "Gentle exercises that help your body recover.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Pregnancy and birth stretch the muscles that support your bladder and bowel. Gentle squeezes, held for a few seconds and repeated through the day, help them recover.",
+          "Ask your doctor or a physiotherapist to check you are doing them correctly, and when you can start."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Leaking urine or wind that does not improve after a few months is common and treatable. Mention it at your postnatal check."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "bottle-feeding-safely",
+    "categoryId": "newborn",
+    "title": "Bottle feeding safely",
+    "summary": "Clean equipment, careful preparation and paced feeds.",
+    "readMinutes": 4,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Wash and sterilise bottles and teats before each use until your baby is at least a year old.",
+          "Make up formula exactly as the pack says, and throw away any milk your baby has not finished within an hour."
+        ]
+      },
+      {
+        "heading": "Paced feeding",
+        "paragraphs": [
+          "Hold your baby fairly upright and let them take breaks. Watch for signs they have had enough, such as turning away."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "cord-and-bathing",
+    "categoryId": "newborn",
+    "title": "Cord care and bathing",
+    "summary": "Keeping the cord stump clean and bathing your newborn.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Keep the cord stump clean and dry, and fold the nappy below it. It usually falls off within two weeks.",
+          "You do not need to bath your baby every day. Use plain warm water, check the temperature with your elbow, and never leave your baby alone in the bath."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor if the skin around the cord becomes red or swollen, or the stump smells bad or oozes."
+        ]
+      }
+    ]
+  },
+  {
+    "reviewer": {
+      "name": "Sample reviewer",
+      "qualification": "Placeholder until medical review"
+    },
+    "reviewedOn": "2026-11-01",
+    "id": "crying-and-soothing",
+    "categoryId": "newborn",
+    "title": "Crying and soothing",
+    "summary": "Why babies cry and gentle ways to settle them.",
+    "readMinutes": 3,
+    "weeks": null,
+    "sections": [
+      {
+        "paragraphs": [
+          "Crying is how babies tell you they need something: a feed, a clean nappy, a cuddle or sleep.",
+          "Holding your baby close, gentle rocking, soft sounds or a walk can help. If you feel overwhelmed, put your baby down somewhere safe and take a few minutes for yourself."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "Contact your doctor if the crying sounds different from usual, or your baby also has a fever, is feeding poorly or seems unwell."
+        ]
+      }
+    ]
+  }
+]

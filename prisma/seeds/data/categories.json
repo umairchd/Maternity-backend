@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pregnancy",
+    "title": "Pregnancy"
+  },
+  {
+    "id": "nutrition",
+    "title": "Nutrition and hydration"
+  },
+  {
+    "id": "exercise-sleep",
+    "title": "Exercise and sleep"
+  },
+  {
+    "id": "symptoms",
+    "title": "Symptoms"
+  },
+  {
+    "id": "labour",
+    "title": "Labour"
+  },
+  {
+    "id": "postpartum",
+    "title": "Postpartum"
+  },
+  {
+    "id": "breastfeeding",
+    "title": "Breastfeeding"
+  },
+  {
+    "id": "newborn",
+    "title": "Newborn care"
+  }
+]

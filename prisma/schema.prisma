@@ -1,0 +1,486 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  password          String
+  role              String    @default("member")
+  status            String    @default("active")
+  name              String?
+  phone             String?
+  photoUrl          String?
+  dueDate           DateTime? @db.Date
+  consentAcceptedAt DateTime?
+  emergencyContacts Json      @default("[]")
+  weightUnit        String    @default("kg")
+  notificationPrefs Json      @default("{\"weekly\":true,\"appointments\":true,\"medicines\":true,\"announcements\":true}")
+  lastActiveAt      DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  refreshTokens    RefreshToken[]
+  passwordResets   PasswordResetToken[]
+  devices          Device[]
+  baby             Baby?
+  appointments     Appointment[]
+  medicines        Medicine[]
+  medicineDoseDays MedicineDoseDay[]
+  weightEntries    WeightEntry[]
+  pressureEntries  PressureEntry[]
+  symptomEntries   SymptomEntry[]
+  dailyNotes       DailyNote[]
+  kickSessions     KickSession[]
+  feeds            Feed[]
+  diaperChanges    DiaperChange[]
+  babyWeights      BabyWeight[]
+  checklistTicks   ChecklistTick[]
+  bookmarks        Bookmark[]
+  auditLogs        AuditLog[]     @relation("AuditActor")
+  announcements    Announcement[] @relation("AnnouncementSender")
+
+  @@index([role, status])
+  @@index([role, createdAt])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "User_name_trgm_idx")
+  @@index([email(ops: raw("gin_trgm_ops"))], type: Gin, map: "User_email_trgm_idx")
+}
+
+model RefreshToken {
+  id           String         @id @default(uuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash    String         @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?
+  replacedBy   RefreshToken?  @relation("TokenRotation", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces     RefreshToken[] @relation("TokenRotation")
+  createdByIp  String?
+  userAgent    String?
+  createdAt    DateTime       @default(now())
+
+  @@index([userId])
+  @@index([replacedById])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Device {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform      String
+  token         String   @unique
+  announcements Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+  @@index([announcements])
+}
+
+model Baby {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  birthDate DateTime @db.Date
+  photoUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Appointment {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  date      DateTime @db.Date
+  time      String
+  doctor    String   @default("")
+  location  String   @default("")
+  notes     String   @default("")
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model Medicine {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  dose      String   @default("")
+  times     String[] @default([])
+  reminders Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+}
+
+model MedicineDoseDay {
+  userId    String
+  date      DateTime @db.Date
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taken     String[] @default([])
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, date])
+}
+
+model WeightEntry {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  kg        Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model PressureEntry {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  time      String
+  systolic  Int
+  diastolic Int
+  pulse     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model SymptomEntry {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  time      String
+  symptoms  String[] @default([])
+  severity  String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model DailyNote {
+  userId    String
+  date      DateTime @db.Date
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, date])
+}
+
+model KickSession {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startedAt DateTime
+  endedAt   DateTime
+  count     Int
+  createdAt DateTime @default(now())
+
+  @@id([userId, id])
+  @@index([userId, startedAt])
+}
+
+model Feed {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  time      String
+  kind      String
+  side      String?
+  minutes   Int?
+  ml        Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model DiaperChange {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  time      String
+  kind      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model BabyWeight {
+  userId    String
+  id        String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  grams     Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, id])
+  @@index([userId, date])
+}
+
+model ChecklistTick {
+  userId    String
+  itemId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, itemId])
+}
+
+model Bookmark {
+  userId    String
+  articleId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, articleId])
+  @@index([articleId])
+}
+
+model PregnancyWeek {
+  week        Int       @id
+  size        String?
+  imageUrl    String?
+  lengthCm    Float?
+  weightG     Float?
+  baby        String    @default("")
+  mother      String    @default("")
+  tip         String    @default("")
+  symptoms    String[]  @default([])
+  status      String    @default("draft")
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status])
+}
+
+model DailyTip {
+  id        String   @id @default(uuid())
+  text      String
+  active    Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, position])
+}
+
+model ArticleCategory {
+  id         String    @id
+  title      String
+  afterBirth Boolean   @default(false)
+  position   Int       @default(0)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  articles   Article[]
+
+  @@index([position])
+}
+
+model Article {
+  id                    String          @id @default(uuid())
+  categoryId            String
+  category              ArticleCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  title                 String
+  summary               String          @default("")
+  imageUrl              String?
+  readMinutes           Int             @default(3)
+  weekFrom              Int?
+  weekTo                Int?
+  reviewerName          String          @default("")
+  reviewerQualification String          @default("")
+  reviewedOn            DateTime?       @db.Date
+  sections              Json            @default("[]")
+  status                String          @default("draft")
+  publishedAt           DateTime?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  bookmarks             Bookmark[]
+
+  @@index([categoryId, status])
+  @@index([status, updatedAt])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Article_title_trgm_idx")
+}
+
+model Faq {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([position])
+}
+
+model ChecklistTemplate {
+  id          String   @id
+  title       String
+  description String   @default("")
+  icon        String   @default("clipboard")
+  groups      Json     @default("[]")
+  published   Boolean  @default(true)
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, position])
+}
+
+model Symptom {
+  id        String   @id
+  label     String
+  active    Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, position])
+}
+
+model WarningSign {
+  id        String   @id @default(uuid())
+  stage     String
+  title     String
+  detail    String   @default("")
+  icon      String   @default("alert")
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([stage, position])
+}
+
+model Doctor {
+  id            String   @id @default(uuid())
+  name          String
+  specialty     String   @default("")
+  qualification String   @default("")
+  clinic        String   @default("")
+  address       String   @default("")
+  city          String   @default("")
+  phone         String   @default("")
+  timings       String   @default("")
+  photoUrl      String?
+  latitude      Float?
+  longitude     Float?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([active, city])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "Doctor_name_trgm_idx")
+}
+
+model LegalDocument {
+  id        String   @id
+  title     String
+  body      String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id         String    @id @default(uuid())
+  title      String
+  message    String
+  sentById   String?
+  sentBy     User?     @relation("AnnouncementSender", fields: [sentById], references: [id], onDelete: SetNull)
+  status     String    @default("queued")
+  recipients Int       @default(0)
+  delivered  Int       @default(0)
+  failed     Int       @default(0)
+  createdAt  DateTime  @default(now())
+  sentAt     DateTime?
+
+  @@index([createdAt])
+  @@index([sentById])
+}
+
+model OutboxEvent {
+  id          String    @id @default(uuid())
+  topic       String
+  payload     Json
+  status      String    @default("pending")
+  attempts    Int       @default(0)
+  lastError   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  processedAt DateTime?
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail String?
+  actorRole  String?
+  action     String
+  entityType String
+  entityId   String?
+  before     Json?
+  after      Json?
+  metadata   Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+}

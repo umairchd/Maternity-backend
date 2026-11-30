@@ -1,0 +1,66 @@
+[
+  {
+    "id": "nausea",
+    "label": "Nausea"
+  },
+  {
+    "id": "vomiting",
+    "label": "Vomiting"
+  },
+  {
+    "id": "tiredness",
+    "label": "Tiredness"
+  },
+  {
+    "id": "heartburn",
+    "label": "Heartburn"
+  },
+  {
+    "id": "back-pain",
+    "label": "Back pain"
+  },
+  {
+    "id": "headache",
+    "label": "Headache"
+  },
+  {
+    "id": "cramps",
+    "label": "Cramps"
+  },
+  {
+    "id": "swelling",
+    "label": "Swelling"
+  },
+  {
+    "id": "constipation",
+    "label": "Constipation"
+  },
+  {
+    "id": "dizziness",
+    "label": "Dizziness"
+  },
+  {
+    "id": "trouble-sleeping",
+    "label": "Trouble sleeping"
+  },
+  {
+    "id": "breast-tenderness",
+    "label": "Breast tenderness"
+  },
+  {
+    "id": "pelvic-pain",
+    "label": "Pelvic pain"
+  },
+  {
+    "id": "leg-cramps",
+    "label": "Leg cramps"
+  },
+  {
+    "id": "mood-changes",
+    "label": "Mood changes"
+  },
+  {
+    "id": "breathlessness",
+    "label": "Breathlessness"
+  }
+]

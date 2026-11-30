@@ -1,0 +1,52 @@
+[
+  {
+    "id": "due-date",
+    "question": "How is my due date worked out?",
+    "answer": "It is 280 days (40 weeks) from the first day of your last period. A dating scan may move it slightly. Only a few babies arrive on their due date."
+  },
+  {
+    "id": "movements",
+    "question": "When will I feel my baby move?",
+    "answer": "Most people feel the first movements between weeks 16 and 24, often later in a first pregnancy. If your baby is moving less than usual later on, call your doctor or midwife straight away."
+  },
+  {
+    "id": "tired",
+    "question": "Is it normal to feel so tired?",
+    "answer": "Yes. Tiredness is common in the first and last trimesters. Rest when you can, and tell your doctor if you feel exhausted all the time, as it's worth checking for anaemia."
+  },
+  {
+    "id": "exercise",
+    "question": "Can I keep exercising?",
+    "answer": "In most healthy pregnancies, yes. Gentle activity such as walking and swimming is usually encouraged. Check with your care team before starting something new."
+  },
+  {
+    "id": "caffeine",
+    "question": "Can I drink coffee?",
+    "answer": "Many guidelines suggest keeping caffeine under 200 mg a day. Remember that tea, cola, energy drinks and chocolate contain it too."
+  },
+  {
+    "id": "sleep-position",
+    "question": "Can I sleep on my back?",
+    "answer": "From around 28 weeks, it's advised to go to sleep on your side. If you wake up on your back, just turn onto your side again."
+  },
+  {
+    "id": "weight-gain",
+    "question": "How much weight should I gain?",
+    "answer": "It depends on your weight before pregnancy. Your doctor or midwife can tell you what is healthy for you."
+  },
+  {
+    "id": "travel",
+    "question": "Is it safe to travel or fly?",
+    "answer": "Many people travel safely in pregnancy. Airlines often have rules for late pregnancy, so check with them and your doctor before you book."
+  },
+  {
+    "id": "hair-dye",
+    "question": "Can I dye my hair?",
+    "answer": "Research suggests it is unlikely to be harmful. Some people wait until after the first trimester. Use a well-ventilated room and follow the instructions."
+  },
+  {
+    "id": "when-to-call",
+    "question": "When should I call my doctor?",
+    "answer": "Any time you're worried. See the warning signs page for symptoms that need care straight away, such as bleeding, a severe headache or your baby moving less."
+  }
+]

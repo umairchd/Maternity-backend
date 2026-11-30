@@ -1,0 +1,521 @@
+[
+  {
+    "week": 1,
+    "size": null,
+    "lengthCm": null,
+    "weightG": null,
+    "baby": "Pregnancy is counted from the first day of your last period, so your baby hasn't been conceived yet.",
+    "mother": "Your body is shedding last cycle's lining and getting ready to release a new egg.",
+    "symptoms": [
+      "Period"
+    ]
+  },
+  {
+    "week": 2,
+    "size": null,
+    "lengthCm": null,
+    "weightG": null,
+    "baby": "Ovulation usually happens around the end of this week. The released egg can be fertilised for about a day.",
+    "mother": "You may notice clearer, stretchier discharge around the time you ovulate.",
+    "symptoms": [
+      "Discharge changes",
+      "Mild cramps"
+    ]
+  },
+  {
+    "week": 3,
+    "size": null,
+    "lengthCm": null,
+    "weightG": null,
+    "baby": "If an egg is fertilised, it divides quickly and travels to your uterus as a tiny ball of cells.",
+    "mother": "Most people feel no different yet. Some notice light spotting as the ball of cells implants.",
+    "symptoms": [
+      "Light spotting"
+    ]
+  },
+  {
+    "week": 4,
+    "size": "a poppy seed",
+    "lengthCm": 0.1,
+    "weightG": 0,
+    "baby": "The ball of cells has implanted and is forming the layers that will become every organ, and the placenta.",
+    "mother": "A pregnancy test may now be positive. Your period would be due around now.",
+    "symptoms": [
+      "Missed period",
+      "Tender breasts",
+      "Tiredness"
+    ]
+  },
+  {
+    "week": 5,
+    "size": "a sesame seed",
+    "lengthCm": 0.2,
+    "weightG": 0,
+    "baby": "The neural tube, which becomes the brain and spinal cord, is forming, and the heart begins to develop.",
+    "mother": "Rising hormones can bring tiredness, sore breasts and needing to pee more often.",
+    "symptoms": [
+      "Tiredness",
+      "Frequent urination",
+      "Tender breasts"
+    ]
+  },
+  {
+    "week": 6,
+    "size": "a lentil",
+    "lengthCm": 0.5,
+    "weightG": 0,
+    "baby": "A tiny heart is beating, and buds that will become arms and legs appear.",
+    "mother": "Morning sickness often starts now, and it can happen at any time of day.",
+    "symptoms": [
+      "Nausea",
+      "Tiredness",
+      "Food aversions"
+    ]
+  },
+  {
+    "week": 7,
+    "size": "a blueberry",
+    "lengthCm": 1,
+    "weightG": 0,
+    "baby": "The brain is growing fast and the face is starting to form.",
+    "mother": "You may feel bloated, or notice that your sense of smell is stronger.",
+    "symptoms": [
+      "Nausea",
+      "Bloating",
+      "Stronger sense of smell"
+    ]
+  },
+  {
+    "week": 8,
+    "size": "a raspberry",
+    "lengthCm": 1.6,
+    "weightG": 1,
+    "baby": "Fingers and toes are forming, and your baby makes small movements you can't feel yet.",
+    "mother": "Your growing uterus can cause mild cramps. Your first scan may be around now.",
+    "symptoms": [
+      "Mild cramps",
+      "Nausea",
+      "Mood changes"
+    ]
+  },
+  {
+    "week": 9,
+    "size": "a cherry",
+    "lengthCm": 2.3,
+    "weightG": 2,
+    "baby": "All the major organs have started to form, and tiny muscles are developing.",
+    "mother": "Hormones may leave you emotional, tired or lightheaded. Rest when you can.",
+    "symptoms": [
+      "Mood swings",
+      "Tiredness",
+      "Headaches"
+    ]
+  },
+  {
+    "week": 10,
+    "size": "a strawberry",
+    "lengthCm": 3.1,
+    "weightG": 4,
+    "baby": "Your baby is now called a fetus. The vital organs have formed and are starting to work.",
+    "mother": "Your waist may start to thicken, and veins can become more visible.",
+    "symptoms": [
+      "Bloating",
+      "Visible veins",
+      "Nausea"
+    ]
+  },
+  {
+    "week": 11,
+    "size": "a fig",
+    "lengthCm": 4.1,
+    "weightG": 7,
+    "baby": "Your baby can open and close their hands, and tooth buds are forming under the gums.",
+    "mother": "Nausea may begin to ease. Heartburn can appear as your digestion slows.",
+    "symptoms": [
+      "Heartburn",
+      "Nausea",
+      "Constipation"
+    ]
+  },
+  {
+    "week": 12,
+    "size": "a lime",
+    "lengthCm": 5.4,
+    "weightG": 14,
+    "baby": "Reflexes are developing: your baby may curl their toes and make sucking movements.",
+    "mother": "Your uterus is rising above your pelvic bone, and your bump may soon begin to show.",
+    "symptoms": [
+      "Tiredness",
+      "Dizziness",
+      "More discharge"
+    ]
+  },
+  {
+    "week": 13,
+    "size": "a lemon",
+    "lengthCm": 7.4,
+    "weightG": 23,
+    "baby": "Vocal cords are forming, and the intestines are settling into your baby's tummy.",
+    "mother": "This is the last week of the first trimester. Energy often starts to come back soon.",
+    "symptoms": [
+      "Tiredness easing",
+      "Bigger appetite"
+    ]
+  },
+  {
+    "week": 14,
+    "size": "a peach",
+    "lengthCm": 8.7,
+    "weightG": 43,
+    "baby": "Your baby can squint and frown, and fine hair called lanugo begins to grow.",
+    "mother": "Welcome to the second trimester. For many, nausea fades and energy returns.",
+    "symptoms": [
+      "More energy",
+      "Round ligament pain"
+    ]
+  },
+  {
+    "week": 15,
+    "size": "an apple",
+    "lengthCm": 10.1,
+    "weightG": 70,
+    "baby": "Bones are hardening, and your baby can sense light through closed eyelids.",
+    "mother": "Extra blood flow can cause a stuffy nose, nosebleeds or bleeding gums.",
+    "symptoms": [
+      "Stuffy nose",
+      "Nosebleeds",
+      "Bleeding gums"
+    ]
+  },
+  {
+    "week": 16,
+    "size": "an avocado",
+    "lengthCm": 11.6,
+    "weightG": 100,
+    "baby": "Your baby's muscles are stronger, and their eyes can make small movements.",
+    "mother": "Some people feel the first flutters of movement around now, especially in a second pregnancy.",
+    "symptoms": [
+      "Backache",
+      "Glowing skin",
+      "Fluttering"
+    ]
+  },
+  {
+    "week": 17,
+    "size": "a pear",
+    "lengthCm": 13,
+    "weightG": 140,
+    "baby": "A layer of fat starts to form under the skin, and cartilage is turning into bone.",
+    "mother": "Your growing bump can shift your balance. Supportive shoes help.",
+    "symptoms": [
+      "Backache",
+      "Bigger appetite",
+      "Skin changes"
+    ]
+  },
+  {
+    "week": 18,
+    "size": "a bell pepper",
+    "lengthCm": 14.2,
+    "weightG": 190,
+    "baby": "Your baby can now hear sounds, like your heartbeat and your voice.",
+    "mother": "Your mid-pregnancy scan is usually between weeks 18 and 21.",
+    "symptoms": [
+      "Leg cramps",
+      "Dizziness",
+      "Backache"
+    ]
+  },
+  {
+    "week": 19,
+    "size": "a mango",
+    "lengthCm": 15.3,
+    "weightG": 240,
+    "baby": "A waxy coating called vernix forms to protect your baby's skin.",
+    "mother": "You may feel aches on the sides of your bump as the ligaments stretch.",
+    "symptoms": [
+      "Round ligament pain",
+      "Leg cramps"
+    ]
+  },
+  {
+    "week": 20,
+    "size": "a banana",
+    "lengthCm": 25.6,
+    "weightG": 300,
+    "baby": "You're halfway there. Your baby is swallowing and practising digestion.",
+    "mother": "The top of your uterus is about level with your belly button.",
+    "symptoms": [
+      "Shortness of breath",
+      "Swollen feet"
+    ]
+  },
+  {
+    "week": 21,
+    "size": "a carrot",
+    "lengthCm": 26.7,
+    "weightG": 360,
+    "baby": "Movements are getting stronger and more regular.",
+    "mother": "Stretch marks may start to appear as your skin stretches.",
+    "symptoms": [
+      "Stretch marks",
+      "Heartburn",
+      "Varicose veins"
+    ]
+  },
+  {
+    "week": 22,
+    "size": "a papaya",
+    "lengthCm": 27.8,
+    "weightG": 430,
+    "baby": "Your baby's senses of touch and taste are developing.",
+    "mother": "Your feet may swell a little by the end of the day.",
+    "symptoms": [
+      "Swollen ankles",
+      "Backache"
+    ]
+  },
+  {
+    "week": 23,
+    "size": "a grapefruit",
+    "lengthCm": 28.9,
+    "weightG": 500,
+    "baby": "Your baby's lungs are growing the branches they will use to breathe.",
+    "mother": "Some people feel practice contractions, called Braxton Hicks. They're usually irregular and painless.",
+    "symptoms": [
+      "Braxton Hicks",
+      "Swollen ankles"
+    ]
+  },
+  {
+    "week": 24,
+    "size": "a cantaloupe",
+    "lengthCm": 30,
+    "weightG": 600,
+    "baby": "Your baby's face is almost fully formed, with eyelashes and eyebrows.",
+    "mother": "You may be offered a glucose test between weeks 24 and 28.",
+    "symptoms": [
+      "Itchy skin",
+      "Backache",
+      "Heartburn"
+    ]
+  },
+  {
+    "week": 25,
+    "size": "a cauliflower",
+    "lengthCm": 34.6,
+    "weightG": 660,
+    "baby": "Your baby is putting on fat, and their skin is becoming smoother.",
+    "mother": "Sleep may get harder. Lying on your side with a pillow can help.",
+    "symptoms": [
+      "Trouble sleeping",
+      "Heartburn"
+    ]
+  },
+  {
+    "week": 26,
+    "size": "a lettuce",
+    "lengthCm": 35.6,
+    "weightG": 760,
+    "baby": "Your baby's eyes are starting to open.",
+    "mother": "Your blood pressure may be checked more often from now on.",
+    "symptoms": [
+      "Headaches",
+      "Backache",
+      "Trouble sleeping"
+    ]
+  },
+  {
+    "week": 27,
+    "size": "a cabbage",
+    "lengthCm": 36.6,
+    "weightG": 875,
+    "baby": "Your baby now has regular times of sleeping and waking.",
+    "mother": "This is the last week of the second trimester.",
+    "symptoms": [
+      "Leg cramps",
+      "Backache"
+    ]
+  },
+  {
+    "week": 28,
+    "size": "an aubergine",
+    "lengthCm": 37.6,
+    "weightG": 1005,
+    "baby": "Your baby can blink, and you may start to notice a pattern in their movements.",
+    "mother": "Welcome to the third trimester. It's a good time to start noticing your baby's kicks each day.",
+    "symptoms": [
+      "Tiredness",
+      "Shortness of breath",
+      "Back pain"
+    ]
+  },
+  {
+    "week": 29,
+    "size": "a butternut squash",
+    "lengthCm": 38.6,
+    "weightG": 1150,
+    "baby": "Muscles and lungs keep maturing, and the head is growing to make room for the brain.",
+    "mother": "You may feel more tired again as your bump grows.",
+    "symptoms": [
+      "Tiredness",
+      "Constipation",
+      "Heartburn"
+    ]
+  },
+  {
+    "week": 30,
+    "size": "a large cabbage",
+    "lengthCm": 39.9,
+    "weightG": 1320,
+    "baby": "Your baby's bone marrow is now making red blood cells.",
+    "mother": "Mood swings and forgetfulness are common at this stage.",
+    "symptoms": [
+      "Mood swings",
+      "Shortness of breath"
+    ]
+  },
+  {
+    "week": 31,
+    "size": "a coconut",
+    "lengthCm": 41.1,
+    "weightG": 1500,
+    "baby": "All five of your baby's senses are working.",
+    "mother": "You may leak a little colostrum, the first milk.",
+    "symptoms": [
+      "Leaking colostrum",
+      "Braxton Hicks"
+    ]
+  },
+  {
+    "week": 32,
+    "size": "a squash",
+    "lengthCm": 42.4,
+    "weightG": 1700,
+    "baby": "Your baby is practising breathing and swallowing, and their toenails have grown.",
+    "mother": "Shortness of breath is common as your uterus presses up under your ribs.",
+    "symptoms": [
+      "Shortness of breath",
+      "Heartburn"
+    ]
+  },
+  {
+    "week": 33,
+    "size": "a pineapple",
+    "lengthCm": 43.7,
+    "weightG": 1920,
+    "baby": "Your baby's bones are hardening, though the skull stays soft for birth.",
+    "mother": "You may feel more pressure in your pelvis as your baby moves lower.",
+    "symptoms": [
+      "Pelvic pressure",
+      "Trouble sleeping"
+    ]
+  },
+  {
+    "week": 34,
+    "size": "a melon",
+    "lengthCm": 45,
+    "weightG": 2150,
+    "baby": "Your baby's nervous system and lungs are maturing.",
+    "mother": "Now is a good time to pack your hospital bag.",
+    "symptoms": [
+      "Tiredness",
+      "Pelvic pressure"
+    ]
+  },
+  {
+    "week": 35,
+    "size": "a honeydew melon",
+    "lengthCm": 46.2,
+    "weightG": 2380,
+    "baby": "Most of your baby's growth now is weight gain.",
+    "mother": "You may need to pee more often as your baby presses on your bladder.",
+    "symptoms": [
+      "Frequent urination",
+      "Pelvic pressure"
+    ]
+  },
+  {
+    "week": 36,
+    "size": "a romaine lettuce",
+    "lengthCm": 47.4,
+    "weightG": 2620,
+    "baby": "Your baby may move down into your pelvis, getting ready for birth.",
+    "mother": "Breathing may feel easier once your baby settles lower.",
+    "symptoms": [
+      "Easier breathing",
+      "Pelvic pressure"
+    ]
+  },
+  {
+    "week": 37,
+    "size": "a winter melon",
+    "lengthCm": 48.6,
+    "weightG": 2860,
+    "baby": "Your baby is practising gripping, turning and breathing.",
+    "mother": "Learn the signs of labour, like regular contractions or your waters breaking.",
+    "symptoms": [
+      "Braxton Hicks",
+      "Nesting"
+    ]
+  },
+  {
+    "week": 38,
+    "size": "a small pumpkin",
+    "lengthCm": 49.8,
+    "weightG": 3080,
+    "baby": "Your baby's organs are ready for life outside the womb.",
+    "mother": "Rest when you can, and keep your hospital bag by the door.",
+    "symptoms": [
+      "Pelvic pressure",
+      "Trouble sleeping"
+    ]
+  },
+  {
+    "week": 39,
+    "size": "a mini watermelon",
+    "lengthCm": 50.7,
+    "weightG": 3290,
+    "baby": "Your baby is still building fat, which helps them stay warm after birth.",
+    "mother": "Your cervix is getting ready for labour.",
+    "symptoms": [
+      "Contractions",
+      "Pelvic pressure"
+    ]
+  },
+  {
+    "week": 40,
+    "size": "a small watermelon",
+    "lengthCm": 51.2,
+    "weightG": 3460,
+    "baby": "Your due date has arrived. Only a few babies are born exactly on it.",
+    "mother": "If labour hasn't started, your doctor or midwife will talk you through the next steps.",
+    "symptoms": [
+      "Contractions",
+      "Restlessness"
+    ]
+  },
+  {
+    "week": 41,
+    "size": "a watermelon",
+    "lengthCm": 51.7,
+    "weightG": 3600,
+    "baby": "Your baby is fully grown and still gaining a little weight.",
+    "mother": "Your care team may suggest extra checks or talk with you about inducing labour.",
+    "symptoms": [
+      "Restlessness",
+      "Contractions"
+    ]
+  },
+  {
+    "week": 42,
+    "size": "a jackfruit",
+    "lengthCm": 51.5,
+    "weightG": 3690,
+    "baby": "Your baby is ready to meet you.",
+    "mother": "Stay in close contact with your care team, who will plan the birth with you.",
+    "symptoms": [
+      "Restlessness"
+    ]
+  }
+]

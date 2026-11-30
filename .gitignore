@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.tar.gz
+
+logs
+.env
+.env.*
+.vercel
+*.pem
+*.p8
+
+uploads/

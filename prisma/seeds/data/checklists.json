@@ -1,0 +1,297 @@
+[
+  {
+    "id": "hospital-bag",
+    "title": "Hospital bag",
+    "description": "Everything to pack for you, your baby and your birth partner. Aim to be ready by week 36.",
+    "icon": "bag",
+    "groups": [
+      {
+        "title": "For you",
+        "items": [
+          {
+            "id": "hospital-bag.for-you.pregnancy-notes-and-id",
+            "label": "Pregnancy notes and ID"
+          },
+          {
+            "id": "hospital-bag.for-you.birth-plan",
+            "label": "Birth plan"
+          },
+          {
+            "id": "hospital-bag.for-you.comfortable-clothes-for-labour",
+            "label": "Comfortable clothes for labour"
+          },
+          {
+            "id": "hospital-bag.for-you.dressing-gown-and-slippers",
+            "label": "Dressing gown and slippers"
+          },
+          {
+            "id": "hospital-bag.for-you.nursing-bras",
+            "label": "Nursing bras"
+          },
+          {
+            "id": "hospital-bag.for-you.maternity-pads",
+            "label": "Maternity pads"
+          },
+          {
+            "id": "hospital-bag.for-you.comfortable-underwear",
+            "label": "Comfortable underwear"
+          },
+          {
+            "id": "hospital-bag.for-you.toiletries-and-lip-balm",
+            "label": "Toiletries and lip balm"
+          },
+          {
+            "id": "hospital-bag.for-you.phone-and-a-long-charger",
+            "label": "Phone and a long charger"
+          },
+          {
+            "id": "hospital-bag.for-you.snacks-and-drinks",
+            "label": "Snacks and drinks"
+          },
+          {
+            "id": "hospital-bag.for-you.outfit-to-go-home-in",
+            "label": "Outfit to go home in"
+          }
+        ]
+      },
+      {
+        "title": "For your baby",
+        "items": [
+          {
+            "id": "hospital-bag.for-your-baby.vests-and-sleepsuits",
+            "label": "Vests and sleepsuits"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.hat-and-socks",
+            "label": "Hat and socks"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.newborn-nappies",
+            "label": "Newborn nappies"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.muslin-cloths",
+            "label": "Muslin cloths"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.blanket",
+            "label": "Blanket"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.outfit-to-go-home-in",
+            "label": "Outfit to go home in"
+          },
+          {
+            "id": "hospital-bag.for-your-baby.car-seat-fitted-in-the-car",
+            "label": "Car seat, fitted in the car"
+          }
+        ]
+      },
+      {
+        "title": "For your birth partner",
+        "items": [
+          {
+            "id": "hospital-bag.for-your-birth-partner.change-of-clothes",
+            "label": "Change of clothes"
+          },
+          {
+            "id": "hospital-bag.for-your-birth-partner.snacks-and-drinks",
+            "label": "Snacks and drinks"
+          },
+          {
+            "id": "hospital-bag.for-your-birth-partner.phone-charger",
+            "label": "Phone charger"
+          },
+          {
+            "id": "hospital-bag.for-your-birth-partner.money-or-a-card-for-parking",
+            "label": "Money or a card for parking"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baby-essentials",
+    "title": "Baby essentials",
+    "description": "The basics to have at home before your baby arrives.",
+    "icon": "essentials",
+    "groups": [
+      {
+        "title": "Sleeping",
+        "items": [
+          {
+            "id": "baby-essentials.sleeping.cot-or-moses-basket",
+            "label": "Cot or Moses basket"
+          },
+          {
+            "id": "baby-essentials.sleeping.firm-flat-mattress-that-fits-well",
+            "label": "Firm, flat mattress that fits well"
+          },
+          {
+            "id": "baby-essentials.sleeping.fitted-sheets",
+            "label": "Fitted sheets"
+          },
+          {
+            "id": "baby-essentials.sleeping.baby-sleeping-bags-or-cellular-blankets",
+            "label": "Baby sleeping bags or cellular blankets"
+          }
+        ]
+      },
+      {
+        "title": "Feeding",
+        "items": [
+          {
+            "id": "baby-essentials.feeding.breast-pads",
+            "label": "Breast pads"
+          },
+          {
+            "id": "baby-essentials.feeding.bottles-and-a-steriliser-if-bottle-feeding",
+            "label": "Bottles and a steriliser, if bottle feeding"
+          },
+          {
+            "id": "baby-essentials.feeding.muslins-and-bibs",
+            "label": "Muslins and bibs"
+          }
+        ]
+      },
+      {
+        "title": "Clothing",
+        "items": [
+          {
+            "id": "baby-essentials.clothing.vests",
+            "label": "Vests"
+          },
+          {
+            "id": "baby-essentials.clothing.sleepsuits",
+            "label": "Sleepsuits"
+          },
+          {
+            "id": "baby-essentials.clothing.cardigans",
+            "label": "Cardigans"
+          },
+          {
+            "id": "baby-essentials.clothing.hats-socks-and-scratch-mitts",
+            "label": "Hats, socks and scratch mitts"
+          }
+        ]
+      },
+      {
+        "title": "Changing and bathing",
+        "items": [
+          {
+            "id": "baby-essentials.changing-and-bathing.nappies",
+            "label": "Nappies"
+          },
+          {
+            "id": "baby-essentials.changing-and-bathing.cotton-wool-or-baby-wipes",
+            "label": "Cotton wool or baby wipes"
+          },
+          {
+            "id": "baby-essentials.changing-and-bathing.changing-mat",
+            "label": "Changing mat"
+          },
+          {
+            "id": "baby-essentials.changing-and-bathing.baby-bath-or-bath-support",
+            "label": "Baby bath or bath support"
+          },
+          {
+            "id": "baby-essentials.changing-and-bathing.soft-towels",
+            "label": "Soft towels"
+          }
+        ]
+      },
+      {
+        "title": "Out and about",
+        "items": [
+          {
+            "id": "baby-essentials.out-and-about.rear-facing-car-seat",
+            "label": "Rear-facing car seat"
+          },
+          {
+            "id": "baby-essentials.out-and-about.pram-or-pushchair",
+            "label": "Pram or pushchair"
+          },
+          {
+            "id": "baby-essentials.out-and-about.changing-bag",
+            "label": "Changing bag"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pre-delivery",
+    "title": "Before the birth",
+    "description": "Plans and jobs to finish in the last weeks of pregnancy.",
+    "icon": "clipboard",
+    "groups": [
+      {
+        "title": "Plans and appointments",
+        "items": [
+          {
+            "id": "pre-delivery.plans-and-appointments.write-your-birth-plan",
+            "label": "Write your birth plan"
+          },
+          {
+            "id": "pre-delivery.plans-and-appointments.talk-your-birth-plan-through-with-your-midwife",
+            "label": "Talk your birth plan through with your midwife"
+          },
+          {
+            "id": "pre-delivery.plans-and-appointments.save-the-maternity-unit-phone-number",
+            "label": "Save the maternity unit phone number"
+          },
+          {
+            "id": "pre-delivery.plans-and-appointments.plan-how-you-will-get-to-the-hospital",
+            "label": "Plan how you will get to the hospital"
+          }
+        ]
+      },
+      {
+        "title": "At home",
+        "items": [
+          {
+            "id": "pre-delivery.at-home.pack-your-hospital-bag",
+            "label": "Pack your hospital bag"
+          },
+          {
+            "id": "pre-delivery.at-home.fit-the-car-seat",
+            "label": "Fit the car seat"
+          },
+          {
+            "id": "pre-delivery.at-home.wash-baby-clothes-and-bedding",
+            "label": "Wash baby clothes and bedding"
+          },
+          {
+            "id": "pre-delivery.at-home.cook-and-freeze-some-meals",
+            "label": "Cook and freeze some meals"
+          },
+          {
+            "id": "pre-delivery.at-home.arrange-care-for-pets-or-older-children",
+            "label": "Arrange care for pets or older children"
+          }
+        ]
+      },
+      {
+        "title": "Be ready",
+        "items": [
+          {
+            "id": "pre-delivery.be-ready.add-your-emergency-contacts-in-the-app",
+            "label": "Add your emergency contacts in the app"
+          },
+          {
+            "id": "pre-delivery.be-ready.learn-the-signs-of-labour",
+            "label": "Learn the signs of labour"
+          },
+          {
+            "id": "pre-delivery.be-ready.read-the-warning-signs-page",
+            "label": "Read the warning signs page"
+          },
+          {
+            "id": "pre-delivery.be-ready.arrange-help-for-the-first-weeks",
+            "label": "Arrange help for the first weeks"
+          }
+        ]
+      }
+    ]
+  }
+]

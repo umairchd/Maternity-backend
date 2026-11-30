@@ -1,0 +1,170 @@
+{
+  "pregnancy": [
+    {
+      "id": "bleeding",
+      "icon": "bleeding",
+      "title": "Bleeding from your vagina",
+      "detail": "Any bleeding, especially if it is heavy or comes with pain."
+    },
+    {
+      "id": "waters",
+      "icon": "bleeding",
+      "title": "Fluid leaking from your vagina",
+      "detail": "A gush or steady trickle may mean your waters have broken."
+    },
+    {
+      "id": "movements",
+      "icon": "movement",
+      "title": "Your baby is moving less",
+      "detail": "Fewer movements than usual, or a change in their pattern. Don't wait until the next day."
+    },
+    {
+      "id": "headache",
+      "icon": "vision",
+      "title": "Severe headache or blurred vision",
+      "detail": "A headache that won't go away, flashing lights or spots in front of your eyes."
+    },
+    {
+      "id": "swelling",
+      "icon": "alert",
+      "title": "Sudden swelling",
+      "detail": "Of your face, hands or feet."
+    },
+    {
+      "id": "pain",
+      "icon": "pain",
+      "title": "Strong tummy pain or cramps",
+      "detail": "Severe or constant pain, or pain just below your ribs."
+    },
+    {
+      "id": "contractions",
+      "icon": "timer",
+      "title": "Regular tightenings before 37 weeks",
+      "detail": "Contractions or period-like pains that come and go before your baby is due."
+    },
+    {
+      "id": "fever",
+      "icon": "fever",
+      "title": "Fever of 38°C or higher",
+      "detail": "A temperature of 38°C (100.4°F) or more, or shivering."
+    },
+    {
+      "id": "breathing",
+      "icon": "breathing",
+      "title": "Trouble breathing or chest pain",
+      "detail": "Or a racing heartbeat."
+    },
+    {
+      "id": "leg",
+      "icon": "alert",
+      "title": "Pain or swelling in one leg",
+      "detail": "Especially in the calf, with redness or warmth."
+    },
+    {
+      "id": "vomiting",
+      "icon": "alert",
+      "title": "Vomiting and can't keep fluids down",
+      "detail": "For more than a day, or with very little urine."
+    },
+    {
+      "id": "fits",
+      "icon": "alert",
+      "title": "Fainting or fits",
+      "detail": "Collapsing, or a seizure."
+    },
+    {
+      "id": "thoughts",
+      "icon": "mood",
+      "title": "Thoughts of harming yourself or your baby",
+      "detail": "You deserve support straight away. Tell your doctor or call for help."
+    }
+  ],
+  "mother": [
+    {
+      "id": "heavy-bleeding",
+      "icon": "bleeding",
+      "title": "Heavy bleeding or large clots",
+      "detail": "Soaking a pad in an hour, or bleeding that gets heavier instead of lighter."
+    },
+    {
+      "id": "fever",
+      "icon": "fever",
+      "title": "Fever of 38°C or higher",
+      "detail": "A temperature of 38°C (100.4°F) or more, or shivering."
+    },
+    {
+      "id": "headache",
+      "icon": "vision",
+      "title": "Severe headache or blurred vision",
+      "detail": "High blood pressure can still happen in the weeks after birth."
+    },
+    {
+      "id": "breathing",
+      "icon": "breathing",
+      "title": "Trouble breathing or chest pain",
+      "detail": "Or a racing heartbeat."
+    },
+    {
+      "id": "leg",
+      "icon": "alert",
+      "title": "Pain or swelling in one leg",
+      "detail": "Especially in the calf, with redness or warmth."
+    },
+    {
+      "id": "wound",
+      "icon": "pain",
+      "title": "A wound or stitches that get worse",
+      "detail": "Redness, swelling, more pain, a bad smell or fluid leaking."
+    },
+    {
+      "id": "breast",
+      "icon": "feeding",
+      "title": "A painful red area on your breast",
+      "detail": "Especially with a fever or flu-like feeling."
+    },
+    {
+      "id": "thoughts",
+      "icon": "mood",
+      "title": "Thoughts of harming yourself or your baby",
+      "detail": "You deserve support straight away. Tell your doctor or call for help."
+    }
+  ],
+  "baby": [
+    {
+      "id": "fever",
+      "icon": "fever",
+      "title": "Fever, or feels cold and floppy",
+      "detail": "A temperature of 38°C (100.4°F) or more in a young baby needs a doctor straight away."
+    },
+    {
+      "id": "breathing",
+      "icon": "breathing",
+      "title": "Fast or difficult breathing",
+      "detail": "Grunting, the skin pulling in between the ribs, or blue lips."
+    },
+    {
+      "id": "feeding",
+      "icon": "feeding",
+      "title": "Not feeding, or fewer wet nappies",
+      "detail": "Refusing feeds, or far fewer wet nappies than usual."
+    },
+    {
+      "id": "sleepy",
+      "icon": "sleep",
+      "title": "Very sleepy and hard to wake",
+      "detail": "Or unusually floppy or irritable."
+    },
+    {
+      "id": "jaundice",
+      "icon": "vision",
+      "title": "Yellow skin or eyes",
+      "detail": "In the first 24 hours, or yellowing that spreads or gets deeper."
+    },
+    {
+      "id": "cord",
+      "icon": "alert",
+      "title": "Red, swollen or smelly cord stump",
+      "detail": "Or a rash that does not fade when you press a glass against it."
+    }
+  ]
+}

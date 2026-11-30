@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+client/src/components/ui
+prisma/migrations
+.github
+prisma/seeds/data
+docs/openapi.yaml

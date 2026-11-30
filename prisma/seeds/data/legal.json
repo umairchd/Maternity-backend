@@ -1,0 +1,32 @@
+[
+  {
+    "id": "terms",
+    "title": "Terms of Use",
+    "updatedOn": "2026-11-27",
+    "paragraphs": [
+      "This is placeholder text. The final Terms of Use are written by the Maternity team and published from the admin panel before launch.",
+      "By using Maternity you agree to use it for your own personal information, and to keep your login details private."
+    ]
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy Policy",
+    "updatedOn": "2026-11-27",
+    "paragraphs": [
+      "This is placeholder text. The final Privacy Policy is written by the Maternity team and published from the admin panel before launch.",
+      "Your health records, such as your logs and notes, are private to you. The admin team cannot see them.",
+      "You can delete your account and all of your data at any time from Settings."
+    ]
+  },
+  {
+    "id": "disclaimer",
+    "title": "Medical disclaimer",
+    "updatedOn": "2026-11-27",
+    "paragraphs": [
+      "Maternity gives general information about pregnancy and the first months after birth. It is not medical advice, and it does not replace your doctor, midwife or other healthcare professional.",
+      "Always follow the advice of your care team. Do not delay getting care, or ignore professional advice, because of something you read in the app.",
+      "If you think you or your baby may need urgent help, call your local emergency number or go to the nearest hospital straight away.",
+      "Due dates, baby sizes and weekly changes are averages. Every pregnancy is different."
+    ]
+  }
+]
