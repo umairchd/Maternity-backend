@@ -6,7 +6,6 @@ export const endpoints = {
     refresh: "/auth/refresh",
     logout: "/auth/logout",
     session: "/auth/session",
-    forgotPassword: "/auth/forgot-password",
     resetPassword: "/auth/reset-password",
   },
   dashboard: "/admin/dashboard",

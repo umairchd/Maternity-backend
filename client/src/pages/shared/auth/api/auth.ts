@@ -5,7 +5,6 @@ import { apiBaseURL, endpoints } from "@/config/endpoints";
 import type { ApiResponse } from "@/types";
 import type {
   AdminAuth,
-  ForgotPasswordInput,
   LoginInput,
   ResetPasswordInput,
   SessionUser,
@@ -29,13 +28,6 @@ export const authApi = {
   },
   logout: async (): Promise<void> => {
     await axiosInstance.post(endpoints.auth.logout, {});
-  },
-  forgotPassword: async (input: ForgotPasswordInput): Promise<string> => {
-    const { data } = await axiosInstance.post<ApiResponse<null>>(
-      endpoints.auth.forgotPassword,
-      input
-    );
-    return data.message;
   },
   resetPassword: async (input: ResetPasswordInput): Promise<string> => {
     const { data } = await axiosInstance.post<ApiResponse<null>>(
@@ -78,10 +70,6 @@ export function useLogout() {
     mutationFn: authApi.logout,
     onSettled: () => logout(),
   });
-}
-
-export function useForgotPassword() {
-  return useMutation({ mutationFn: authApi.forgotPassword });
 }
 
 export function useResetPassword() {

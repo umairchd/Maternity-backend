@@ -43,7 +43,6 @@ export function requestAccessTokenRefresh(): Promise<string> {
 const REFRESH_EXEMPT_PATHS: string[] = [
   endpoints.auth.adminLogin,
   endpoints.auth.refresh,
-  endpoints.auth.forgotPassword,
   endpoints.auth.resetPassword,
 ];
 

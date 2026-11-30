@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
@@ -61,12 +61,6 @@ export default function Login() {
           label={t("auth.password")}
           autoComplete="current-password"
         />
-        <Link
-          to={routes.forgotPassword}
-          className="-mt-1 self-end text-[13px] text-brand-press hover:underline"
-        >
-          {t("auth.forgotLink")}
-        </Link>
         <Button type="submit" loading={login.isPending} className="mt-2 w-full">
           {t("auth.signIn")}
         </Button>

@@ -26,7 +26,7 @@ npm run dev                     # http://localhost:5000 (admin) and http://local
 ```
 
 `db:seed` creates the admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Without `ADMIN_PASSWORD` it uses a known
-default, which it prints; change it right after the first sign-in (Forgot password works for admins too).
+default, which it prints, so always set it: the admin panel has no forgot-password screen.
 
 ## Integrations
 
