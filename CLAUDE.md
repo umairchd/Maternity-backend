@@ -56,6 +56,7 @@ Announcements go through the outbox (`announcement.send`) → `notify.service.ts
 device through FCM (firebase-admin). iOS devices must register an FCM token, not the raw APNs token, and the Apple push
 key is uploaded in the Firebase console, so the backend holds no Apple credentials. Without credentials, pushes are
 logged in development; in production `POST /admin/announcements` returns 503. Tokens FCM reports as invalid are deleted.
+Android pushes name the app's `announcements` channel; an app without it falls back to its default channel.
 
 ## Deviations from CONVENTIONS.md (on purpose)
 

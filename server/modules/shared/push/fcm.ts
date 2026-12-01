@@ -10,6 +10,8 @@ import {
 
 const APP_NAME = "maternity-fcm";
 const FCM_BATCH_SIZE = 500;
+// Created by the app (src/shared/lib/notifications.ts), so members can mute announcements there.
+const ANDROID_CHANNEL_ID = "announcements";
 const INVALID_TOKEN_CODES = new Set([
   "messaging/registration-token-not-registered",
   "messaging/invalid-registration-token",
@@ -37,7 +39,10 @@ export async function sendFcm(
       tokens: batch,
       notification: { title: message.title, body: message.body },
       data: message.data,
-      android: { priority: "high" },
+      android: {
+        priority: "high",
+        notification: { channelId: ANDROID_CHANNEL_ID },
+      },
       apns: { payload: { aps: { sound: "default" } } },
     });
     response.responses.forEach((item, index) => {
