@@ -84,8 +84,8 @@ export async function signupMember(
     select: { id: true },
   });
   if (existing) {
-    throw new ApiError(409, "An account with this email already exists", [
-      { field: "email", message: "An account with this email already exists" },
+    throw new ApiError(409, "This email is already registered.", [
+      { field: "email", message: "This email is already registered." },
     ]);
   }
   const user = await prisma.user.create({

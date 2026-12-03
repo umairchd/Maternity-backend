@@ -1,10 +1,10 @@
 [
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "first-appointment",
     "categoryId": "pregnancy",
     "title": "Your first pregnancy appointment",
@@ -38,10 +38,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "mid-pregnancy-scan",
     "categoryId": "pregnancy",
     "title": "Your mid-pregnancy scan",
@@ -68,10 +68,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "three-trimesters",
     "categoryId": "pregnancy",
     "title": "The three trimesters, explained",
@@ -101,10 +101,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "eating-well",
     "categoryId": "nutrition",
     "title": "Eating well in pregnancy",
@@ -137,10 +137,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "foods-to-avoid",
     "categoryId": "nutrition",
     "title": "Foods to avoid or limit",
@@ -173,10 +173,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "staying-hydrated",
     "categoryId": "nutrition",
     "title": "Staying hydrated",
@@ -200,10 +200,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "staying-active",
     "categoryId": "exercise-sleep",
     "title": "Staying active safely",
@@ -236,10 +236,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "sleeping-well",
     "categoryId": "exercise-sleep",
     "title": "Sleeping well as your bump grows",
@@ -266,10 +266,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "morning-sickness",
     "categoryId": "symptoms",
     "title": "Coping with morning sickness",
@@ -301,10 +301,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "back-pain",
     "categoryId": "symptoms",
     "title": "Back pain and pelvic aches",
@@ -336,10 +336,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "swelling",
     "categoryId": "symptoms",
     "title": "Swelling in late pregnancy",
@@ -365,10 +365,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "signs-of-labour",
     "categoryId": "labour",
     "title": "Signs that labour is starting",
@@ -395,10 +395,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "hospital-bag",
     "categoryId": "labour",
     "title": "Packing your hospital bag",
@@ -419,10 +419,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "birth-plan",
     "categoryId": "labour",
     "title": "Making a birth plan",
@@ -443,10 +443,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "first-weeks-after-birth",
     "categoryId": "postpartum",
     "title": "The first six weeks after birth",
@@ -469,10 +469,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "mood-after-birth",
     "categoryId": "postpartum",
     "title": "Looking after your mood",
@@ -496,10 +496,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "breastfeeding-start",
     "categoryId": "breastfeeding",
     "title": "Getting started with breastfeeding",
@@ -526,10 +526,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "breastfeeding-challenges",
     "categoryId": "breastfeeding",
     "title": "Common breastfeeding challenges",
@@ -552,10 +552,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "newborn-first-days",
     "categoryId": "newborn",
     "title": "Your newborn's first days",
@@ -582,10 +582,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "safe-sleep",
     "categoryId": "newborn",
     "title": "Safe sleep for your baby",
@@ -604,10 +604,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "healing-after-vaginal-birth",
     "categoryId": "postpartum",
     "title": "Healing after a vaginal birth",
@@ -631,10 +631,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "recovering-from-caesarean",
     "categoryId": "postpartum",
     "title": "Recovering from a caesarean",
@@ -658,10 +658,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "postnatal-check",
     "categoryId": "postpartum",
     "title": "Your postnatal check",
@@ -679,10 +679,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "pelvic-floor-after-birth",
     "categoryId": "postpartum",
     "title": "Pelvic floor exercises after birth",
@@ -706,10 +706,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "bottle-feeding-safely",
     "categoryId": "newborn",
     "title": "Bottle feeding safely",
@@ -733,10 +733,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "cord-and-bathing",
     "categoryId": "newborn",
     "title": "Cord care and bathing",
@@ -760,10 +760,10 @@
   },
   {
     "reviewer": {
-      "name": "Sample reviewer",
-      "qualification": "Placeholder until medical review"
+      "name": "",
+      "qualification": ""
     },
-    "reviewedOn": "2026-11-01",
+    "reviewedOn": null,
     "id": "crying-and-soothing",
     "categoryId": "newborn",
     "title": "Crying and soothing",

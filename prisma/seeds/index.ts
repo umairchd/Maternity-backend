@@ -21,8 +21,9 @@ interface SeedArticle {
   summary: string;
   readMinutes: number;
   weeks: [number, number] | null;
+  // Empty until a named clinician has reviewed it; the app hides the box until then.
   reviewer: { name: string; qualification: string };
-  reviewedOn: string;
+  reviewedOn: string | null;
   sections: ArticleSection[];
 }
 
@@ -149,7 +150,7 @@ async function seedArticles(): Promise<void> {
         weekTo: article.weeks?.[1] ?? null,
         reviewerName: article.reviewer.name,
         reviewerQualification: article.reviewer.qualification,
-        reviewedOn: date(article.reviewedOn),
+        reviewedOn: article.reviewedOn ? date(article.reviewedOn) : null,
         sections: article.sections as object[],
         status: "published",
         publishedAt: new Date(),

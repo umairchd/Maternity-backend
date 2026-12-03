@@ -61,6 +61,29 @@ export const articleInputSchema = z.object({
 });
 export type ArticleInput = z.infer<typeof articleInputSchema>;
 
+export type ReviewerField = "reviewer.name" | "reviewer.qualification" | "reviewedOn";
+
+// The app shows "Reviewed by" only when the name, qualification and date are all set, so
+// half-filled review details are refused: fill in all three or leave all three empty.
+export function missingReviewerFields(
+  reviewer: { name: string; qualification: string },
+  reviewedOn: string | null
+): ReviewerField[] {
+  const values: Record<ReviewerField, string> = {
+    "reviewer.name": reviewer.name.trim(),
+    "reviewer.qualification": reviewer.qualification.trim(),
+    reviewedOn: reviewedOn ?? "",
+  };
+  const fields = Object.keys(values) as ReviewerField[];
+  const filled = fields.filter((field) => values[field]).length;
+  return filled === 0 || filled === fields.length
+    ? []
+    : fields.filter((field) => !values[field]);
+}
+
+export const REVIEWER_INCOMPLETE =
+  "Fill in the reviewer's name, qualification and review date, or leave all three empty";
+
 export const articleStatusSchema = z.object({
   status: z.enum(ARTICLE_STATUSES),
 });

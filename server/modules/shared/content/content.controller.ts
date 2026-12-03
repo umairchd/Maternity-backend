@@ -6,7 +6,7 @@ import {
   getLegalDoc,
   getPublishedArticle,
   getPublishedWeek,
-  getSupportContact,
+  getPublicSupportContact,
   listActiveDoctors,
   listActiveSymptoms,
   listActiveTips,
@@ -83,5 +83,5 @@ export async function getLegal(req: Request, res: Response): Promise<void> {
 }
 
 export async function getSupport(_req: Request, res: Response): Promise<void> {
-  send(res, await getSupportContact(), "Support contact");
+  send(res, await getPublicSupportContact(), "Support contact");
 }

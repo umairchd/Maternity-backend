@@ -246,6 +246,7 @@
     "from": "From",
     "to": "To",
     "reviewedBy": "Medical review",
+    "reviewedByHint": "The app shows \"Reviewed by\" only when all three are filled in. Leave them empty if the article hasn't been reviewed yet.",
     "reviewerName": "Reviewer's name",
     "reviewerQualification": "Qualification",
     "reviewedOn": "Reviewed on",
@@ -262,7 +263,8 @@
     "errors": {
       "category": "Choose a category",
       "title": "Use at least 3 characters",
-      "weeks": "Enter weeks between 1 and 42, the first before the last"
+      "weeks": "Enter weeks between 1 and 42, the first before the last",
+      "reviewer": "Fill in all three review details, or leave all three empty"
     }
   },
   "lists": {
@@ -451,12 +453,12 @@
     },
     "docTitle": "Title",
     "docBody": "Text",
-    "docBodyHint": "Leave a blank line between paragraphs.",
+    "docBodyHint": "Leave a blank line between paragraphs. Start a paragraph with # to show it as a heading, e.g. \"# Your rights\".",
     "lastUpdated": "Last updated {{date}}",
     "docSaved": "{{title}} saved",
     "supportTab": "Support contact",
     "supportTitle": "Support contact",
-    "supportBody": "Members reach the team from Settings → Contact support.",
+    "supportBody": "Members reach the team from Settings → Contact support. Until a real address is set here (not one at example.com), the app tells members that support isn't available yet.",
     "supportEmail": "Email",
     "supportPhone": "Phone",
     "optional": "Optional",

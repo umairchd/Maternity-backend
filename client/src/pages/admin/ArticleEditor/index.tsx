@@ -41,6 +41,7 @@ import { formatDate } from "@/lib/format";
 import { legalParagraphs } from "@shared/utils/slug";
 import {
   articleInputSchema,
+  missingReviewerFields,
   type AdminArticle,
   type ArticleInput,
 } from "@shared/validators/articles";
@@ -54,10 +55,23 @@ import {
 } from "../Articles/api/articles";
 
 const makeSchema = (t: TFunction) =>
-  articleInputSchema.extend({
-    categoryId: z.string().min(1, t("articles.errors.category")),
-    title: z.string().trim().min(3, t("articles.errors.title")).max(160),
-  });
+  articleInputSchema
+    .extend({
+      categoryId: z.string().min(1, t("articles.errors.category")),
+      title: z.string().trim().min(3, t("articles.errors.title")).max(160),
+    })
+    .superRefine((input, ctx) => {
+      for (const field of missingReviewerFields(
+        input.reviewer,
+        input.reviewedOn
+      )) {
+        ctx.addIssue({
+          code: "custom",
+          path: field.split("."),
+          message: t("articles.errors.reviewer"),
+        });
+      }
+    });
 
 const EMPTY: ArticleInput = {
   categoryId: "",
@@ -421,9 +435,14 @@ function ArticleForm({ article }: { article: AdminArticle | null }) {
             </div>
           </Card>
           <Card className="flex flex-col gap-3.5">
-            <p className="text-[13px] font-medium text-ink-2">
-              {t("articles.reviewedBy")}
-            </p>
+            <div className="flex flex-col gap-1">
+              <p className="text-[13px] font-medium text-ink-2">
+                {t("articles.reviewedBy")}
+              </p>
+              <p className="text-[13px] text-ink-2">
+                {t("articles.reviewedByHint")}
+              </p>
+            </div>
             <RHFInput name="reviewer.name" label={t("articles.reviewerName")} />
             <RHFInput
               name="reviewer.qualification"

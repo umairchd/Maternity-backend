@@ -22,6 +22,10 @@ import type {
   ArticleStatusInput,
   ListArticlesQuery,
 } from "./article.validators";
+import {
+  missingReviewerFields,
+  REVIEWER_INCOMPLETE,
+} from "./article.validators";
 
 type ArticleWithMeta = ArticleRow & {
   category: { title: string };
@@ -77,6 +81,20 @@ function toData(
   };
 }
 
+function assertReviewer(
+  reviewer: { name: string; qualification: string },
+  reviewedOn: string | null
+): void {
+  const missing = missingReviewerFields(reviewer, reviewedOn);
+  if (missing.length > 0) {
+    throw new ApiError(
+      422,
+      REVIEWER_INCOMPLETE,
+      missing.map((field) => ({ field, message: REVIEWER_INCOMPLETE }))
+    );
+  }
+}
+
 async function assertCategory(categoryId: string | undefined): Promise<void> {
   if (!categoryId) return;
   const category = await prisma.articleCategory.findUnique({
@@ -129,6 +147,7 @@ export async function createArticle(
   input: ArticleInput
 ): Promise<AdminArticle> {
   await assertCategory(input.categoryId);
+  assertReviewer(input.reviewer, input.reviewedOn);
   const row = await prisma.article.create({
     data: {
       ...(toData(input) as Prisma.ArticleUncheckedCreateInput),
@@ -153,6 +172,10 @@ export async function updateArticle(
 ): Promise<AdminArticle> {
   const before = await getArticle(id);
   await assertCategory(input.categoryId);
+  assertReviewer(
+    input.reviewer ?? before.reviewer,
+    input.reviewedOn === undefined ? before.reviewedOn : input.reviewedOn
+  );
   const row = await prisma.article.update({
     where: { id },
     data: toData(input),

@@ -87,7 +87,7 @@
   },
   {
     "week": 8,
-    "size": "a raspberry",
+    "size": "a grape",
     "lengthCm": 1.6,
     "weightG": 1,
     "baby": "Fingers and toes are forming, and your baby makes small movements you can't feel yet.",
@@ -126,7 +126,7 @@
   },
   {
     "week": 11,
-    "size": "a fig",
+    "size": "a chestnut",
     "lengthCm": 4.1,
     "weightG": 7,
     "baby": "Your baby can open and close their hands, and tooth buds are forming under the gums.",
@@ -139,7 +139,7 @@
   },
   {
     "week": 12,
-    "size": "a lime",
+    "size": "a kiwi",
     "lengthCm": 5.4,
     "weightG": 14,
     "baby": "Reflexes are developing: your baby may curl their toes and make sucking movements.",
@@ -265,7 +265,7 @@
   },
   {
     "week": 22,
-    "size": "a papaya",
+    "size": "an ear of corn",
     "lengthCm": 27.8,
     "weightG": 430,
     "baby": "Your baby's senses of touch and taste are developing.",
@@ -302,7 +302,7 @@
   },
   {
     "week": 25,
-    "size": "a cauliflower",
+    "size": "a head of broccoli",
     "lengthCm": 34.6,
     "weightG": 660,
     "baby": "Your baby is putting on fat, and their skin is becoming smoother.",
@@ -509,8 +509,8 @@
   },
   {
     "week": 42,
-    "size": "a jackfruit",
-    "lengthCm": 51.5,
+    "size": "a large pumpkin",
+    "lengthCm": 51.9,
     "weightG": 3690,
     "baby": "Your baby is ready to meet you.",
     "mother": "Stay in close contact with your care team, who will plan the birth with you.",

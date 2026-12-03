@@ -417,19 +417,27 @@ export async function deleteDiaper(userId: string, id: string): Promise<void> {
   await prisma.diaperChange.deleteMany({ where: { userId, id } });
 }
 
+// The app saves the weight entered with the birth under this id.
+export const BIRTH_WEIGHT_ID = "birth";
+
+// One weigh-in per day, but the birth weight stays beside a weigh-in on the birth day.
 export async function upsertBabyWeight(
   userId: string,
   id: string,
   input: BabyWeightInput
 ): Promise<BabyWeight> {
   const date = toDbDate(input.date);
+  const upsert = prisma.babyWeight.upsert({
+    where: key(userId, id),
+    create: { userId, id, date, grams: input.grams },
+    update: { date, grams: input.grams },
+  });
+  if (id === BIRTH_WEIGHT_ID) return toBabyWeight(await upsert);
   const [, row] = await prisma.$transaction([
-    prisma.babyWeight.deleteMany({ where: { userId, date, id: { not: id } } }),
-    prisma.babyWeight.upsert({
-      where: key(userId, id),
-      create: { userId, id, date, grams: input.grams },
-      update: { date, grams: input.grams },
+    prisma.babyWeight.deleteMany({
+      where: { userId, date, id: { notIn: [id, BIRTH_WEIGHT_ID] } },
     }),
+    upsert,
   ]);
   return toBabyWeight(row);
 }

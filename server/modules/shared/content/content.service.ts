@@ -154,3 +154,16 @@ export async function getSupportContact(): Promise<SupportContact> {
   const parsed = supportContactSchema.safeParse(row?.value);
   return parsed.success ? parsed.data : DEFAULT_SUPPORT;
 }
+
+// Reserved example domains (RFC 2606) never reach anyone.
+export const isPlaceholderEmail = (email: string): boolean =>
+  /@(?:[^@]+\.)?(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/i.test(
+    email.trim()
+  );
+
+// What the app sees: until the team sets a real address in admin, no email at all, so the app
+// says support isn't available instead of opening a mail to nowhere.
+export async function getPublicSupportContact(): Promise<SupportContact> {
+  const contact = await getSupportContact();
+  return isPlaceholderEmail(contact.email) ? { ...contact, email: "" } : contact;
+}
